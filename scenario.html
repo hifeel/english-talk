@@ -13,7 +13,7 @@
 <div class="container">
   <div class="topbar">
     <div class="crumb" id="crumb"></div>
-    <button type="button" class="toggle-btn" id="doneBtn">☐ 완료</button>
+    <button type="button" class="toggle-btn" id="doneBtn" title="완료 표시">☐</button>
   </div>
 
   <h1 class="lesson-title" id="title"></h1>
@@ -50,7 +50,7 @@ var scenario = null;
 function syncDone() {
   var btn = document.getElementById('doneBtn');
   var on = v2IsDone(scenario.key);
-  btn.textContent = on ? '✔️ 완료됨' : '☐ 완료';
+  btn.textContent = on ? '✔' : '☐';
   btn.classList.toggle('off', !on);
 }
 
