@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#2563eb">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <title>English Talk - 상황별 영어 회화</title>
 </head>
 <body>
@@ -68,7 +68,34 @@ function build() {
 
     HOME_CATS = cats;
     paintRecommend();
+    paintListening();
   });
+}
+
+/* ---- listening gym tile ----
+ * Lives in the same grid as the categories but keeps its own progress store
+ * (et_listening_v1), because a listening item is an answer, not a read line.
+ */
+function paintListening() {
+  fetch('data/listening.json').then(function (r) { return r.json(); }).then(function (data) {
+    var total = 0, done = 0;
+    var store = {};
+    try { store = JSON.parse(localStorage.getItem('et_listening_v1') || '{}'); } catch (e) {}
+    for (var i = 0; i < data.decks.length; i++) {
+      total += data.decks[i].items.length;
+      var dp = store[data.decks[i].id] || {};
+      for (var k in dp) if (dp[k]) done++;
+    }
+    var pct = total ? Math.round(done / total * 100) : 0;
+    document.getElementById('list').insertAdjacentHTML('beforeend',
+      '<a class="tile' + (total && done === total ? ' done' : '') + '" href="listening.html">' +
+      '<div class="tile-icon">🏋️</div>' +
+      '<div class="tile-title">리스닝 짐</div>' +
+      '<div class="tile-sub">' + data.decks.length + '데크 · ' + total + '문제</div>' +
+      '<div class="track"><div class="fill" style="width:' + pct + '%"></div></div>' +
+      '<div class="tile-num">' + done + ' / ' + total + '</div>' +
+      '</a>');
+  }).catch(function () {});
 }
 
 /* ---- today's pick ----

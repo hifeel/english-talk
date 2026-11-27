@@ -1,0 +1,22 @@
+{
+  "category": "travel",
+  "name": "Paris Trip",
+  "dialogues": [
+    {
+      "speaker": "A",
+      "text": "Welcome to Paris! How can I help you today?"
+    },
+    {
+      "speaker": "B",
+      "text": "I would like to know the best places to visit."
+    },
+    {
+      "speaker": "A",
+      "text": "Sure, you should visit the Eiffel Tower and the Louvre."
+    },
+    {
+      "speaker": "B",
+      "text": "Thank you!"
+    }
+  ]
+}

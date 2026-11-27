@@ -17,7 +17,7 @@
 // Bump AUDIO_CACHE only when the audio files themselves change, since the URLs
 // stay the same and saved copies would otherwise never be replaced. v2 is the
 // silence-trimmed set; anyone holding v1 re-downloads on the next save.
-var CACHE = 'english-talk-v14';
+var CACHE = 'english-talk-v15';
 var AUDIO_CACHE = 'english-talk-audio-v2';
 
 // The shell plus every data file. About 500KB in total, so precaching all of it
@@ -30,6 +30,7 @@ var PRECACHE = [
     'category.html',
     'scenario.html',
     'marks.html',
+    'listening.html',
     'styles.css',
     'app.js',
     'data.js',
@@ -40,6 +41,7 @@ var PRECACHE = [
     'icons/icon-512.png',
     'icons/icon-maskable-512.png',
     'data/index.json',
+    'data/listening.json',
     'data/hotel.json',
     'data/shopping.json',
     'data/airport.json',

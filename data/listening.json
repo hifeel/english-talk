@@ -1,0 +1,676 @@
+{
+ "decks": [
+  {
+   "id": "i-ies",
+   "icon": "🎧",
+   "title": "짧게 vs 길게 — ship·sheep",
+   "desc": "가장 기본. 한국어에 없는 ‘ 긴 이 / 짧은 이 ’ 구별. 길이 문제가 아니라 혀의 긴장 차이가 큽니다.",
+   "items": [
+    {
+     "options": [
+      "eat",
+      "it"
+     ],
+     "tip": "eat /iː/ — 혀를 앞뒤로 긴장. it /ɪ/ — 힘을 빼고 살짝 아래로.",
+     "audios": [
+      "audio/listening/i-ies_01_a.mp3",
+      "audio/listening/i-ies_01_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "heat",
+      "hit"
+     ],
+     "tip": "heat은 ‘히~트’(긴장), hit은 ‘혓’(이와 ㅡ 사이).",
+     "audios": [
+      "audio/listening/i-ies_02_a.mp3",
+      "audio/listening/i-ies_02_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "seat",
+      "sit"
+     ],
+     "tip": "seat은 미소를 짓듯, sit은 편하게.",
+     "audios": [
+      "audio/listening/i-ies_03_a.mp3",
+      "audio/listening/i-ies_03_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "Never leave.",
+      "I live here."
+     ],
+     "tip": "leave 떠나기 /iː/ vs live 살기 /ɪ/ — 단어 하나보다 문장으로 듣는 게 확실합니다.",
+     "audios": [
+      "audio/listening/i-ies_04_a.mp3",
+      "audio/listening/i-ies_04_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "sheep",
+      "ship"
+     ],
+     "tip": "양과 배. 교과서 최저 빈도 오답 문제.",
+     "audios": [
+      "audio/listening/i-ies_05_a.mp3",
+      "audio/listening/i-ies_05_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "cheap",
+      "chip"
+     ],
+     "tip": "cheap은 길고 긴장, chip은 짧고 무심.",
+     "audios": [
+      "audio/listening/i-ies_06_a.mp3",
+      "audio/listening/i-ies_06_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "The meat is cold.",
+      "We met yesterday."
+     ],
+     "tip": "meat ‘미~트’ vs met ‘멧’ — 강세 모음의 긴장과 길이.",
+     "audios": [
+      "audio/listening/i-ies_07_a.mp3",
+      "audio/listening/i-ies_07_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "Peek inside.",
+      "Pick one."
+     ],
+     "tip": "peek(몰래 보다) vs pick(집다).",
+     "audios": [
+      "audio/listening/i-ies_08_a.mp3",
+      "audio/listening/i-ies_08_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "A green bean.",
+      "In the bin."
+     ],
+     "tip": "bean 콩 vs bin 휴지통.",
+     "audios": [
+      "audio/listening/i-ies_09_a.mp3",
+      "audio/listening/i-ies_09_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "green",
+      "grin"
+     ],
+     "tip": "green 초록 vs grin 씨익 웃기.",
+     "audios": [
+      "audio/listening/i-ies_10_a.mp3",
+      "audio/listening/i-ies_10_b.mp3"
+     ],
+     "stim": 0
+    }
+   ]
+  },
+  {
+   "id": "u-us",
+   "icon": "🎧",
+   "title": "짧게 vs 길게 — pull·pool",
+   "desc": "‘우’로 뭉개지는 장단 모음. 순서의 둥근 정도와 혀 위치가 다릅니다.",
+   "items": [
+    {
+     "options": [
+      "Pull the door.",
+      "In the pool."
+     ],
+     "tip": "pull 당기기 vs pool 수영장 — pool은 입술을 더 동그랗게.",
+     "audios": [
+      "audio/listening/u-us_01_a.mp3",
+      "audio/listening/u-us_01_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "The tank is full.",
+      "Don't be a fool."
+     ],
+     "tip": "full 가득 vs fool 바보.",
+     "audios": [
+      "audio/listening/u-us_02_a.mp3",
+      "audio/listening/u-us_02_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "put",
+      "boot"
+     ],
+     "tip": "put 놓다 vs boot 부츠.",
+     "audios": [
+      "audio/listening/u-us_03_a.mp3",
+      "audio/listening/u-us_03_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "bush",
+      "booth"
+     ],
+     "tip": "수풀 vs (전화)부스·자리.",
+     "audios": [
+      "audio/listening/u-us_04_a.mp3",
+      "audio/listening/u-us_04_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "look",
+      "luck"
+     ],
+     "tip": "look 보다 vs luck 운. /ʊ/와 /ʌ/의 차이는 입의 벌어짐.",
+     "audios": [
+      "audio/listening/u-us_05_a.mp3",
+      "audio/listening/u-us_05_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "book",
+      "boot"
+     ],
+     "tip": "책 vs 부츠 — ʊ는 짧게 툭, uː는 길게.",
+     "audios": [
+      "audio/listening/u-us_06_a.mp3",
+      "audio/listening/u-us_06_b.mp3"
+     ],
+     "stim": 0
+    }
+   ]
+  },
+  {
+   "id": "ae-e-uh",
+   "icon": "🎧",
+   "title": "æ · ɛ · ʌ — cat·bed·cut",
+   "desc": "한국어 ‘애/어’로 다 들리는 영어 모음 3형제. 입을 크게 벌리면 æ, 중간 ɛ, 편하면 ʌ.",
+   "items": [
+    {
+     "options": [
+      "cat",
+      "cut"
+     ],
+     "tip": "cat 입을 쫙 벌려 ‘캣’, cut 편하게 ‘커트’.",
+     "audios": [
+      "audio/listening/ae-e-uh_01_a.mp3",
+      "audio/listening/ae-e-uh_01_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "bad",
+      "bed"
+     ],
+     "tip": "bad ‘배드’ vs bed ‘베드’ — 벌어진 정도가 다름.",
+     "audios": [
+      "audio/listening/ae-e-uh_02_a.mp3",
+      "audio/listening/ae-e-uh_02_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "pen",
+      "pan"
+     ],
+     "tip": "pan이 더 크게 벌립니다.",
+     "audios": [
+      "audio/listening/ae-e-uh_03_a.mp3",
+      "audio/listening/ae-e-uh_03_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "hat",
+      "hut"
+     ],
+     "tip": "hat 모자 vs hut 오두막.",
+     "audios": [
+      "audio/listening/ae-e-uh_04_a.mp3",
+      "audio/listening/ae-e-uh_04_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "sat",
+      "set"
+     ],
+     "tip": "sat 앉았다 vs set 놓다.",
+     "audios": [
+      "audio/listening/ae-e-uh_05_a.mp3",
+      "audio/listening/ae-e-uh_05_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "man",
+      "men"
+     ],
+     "tip": "한국인이 실전에서 가장 많이 틀리는 단수·복수 듣기.",
+     "audios": [
+      "audio/listening/ae-e-uh_06_a.mp3",
+      "audio/listening/ae-e-uh_06_b.mp3"
+     ],
+     "stim": 0
+    }
+   ]
+  },
+  {
+   "id": "cant-numbers",
+   "icon": "🔢",
+   "title": "can vs can't · 13 vs 30",
+   "desc": "실전 생존 듣기. can't의 t는 잘 안 들리고, 13/30은 강세 위치만 다릅니다.",
+   "items": [
+    {
+     "options": [
+      "I can swim.",
+      "I can't swim."
+     ],
+     "tip": "미국식 can't는 t보다 앞 모음 /æ/가 선명. can은 ‘컨’처럼 약해집니다.",
+     "audios": [
+      "audio/listening/cant-numbers_01_a.mp3",
+      "audio/listening/cant-numbers_01_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "You can go now.",
+      "You can't go now."
+     ],
+     "tip": "can't 쪽이 ‘캔트’에 가깝게 또박또박 됩니다.",
+     "audios": [
+      "audio/listening/cant-numbers_02_a.mp3",
+      "audio/listening/cant-numbers_02_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "She can drive.",
+      "She can't drive."
+     ],
+     "tip": "부정문이 오히려 모음이 더 맑게 발음됩니다.",
+     "audios": [
+      "audio/listening/cant-numbers_03_a.mp3",
+      "audio/listening/cant-numbers_03_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "It's thirteen.",
+      "It's thirty."
+     ],
+     "tip": "13은 ‘틴’에 강세, 30은 ‘서’에 강세 — 리듬을 듣세요.",
+     "audios": [
+      "audio/listening/cant-numbers_04_a.mp3",
+      "audio/listening/cant-numbers_04_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "Room fourteen.",
+      "Room forty."
+     ],
+     "tip": "14/40도 같은 원리. 포’틴 vs ‘포’티.",
+     "audios": [
+      "audio/listening/cant-numbers_05_a.mp3",
+      "audio/listening/cant-numbers_05_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "There are fifteen.",
+      "There are fifty."
+     ],
+     "tip": "fif’teen vs ‘fif”ty — 두 번째 음절 강세 확인.",
+     "audios": [
+      "audio/listening/cant-numbers_06_a.mp3",
+      "audio/listening/cant-numbers_06_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "He'll be sixteen.",
+      "He'll be sixty."
+     ],
+     "tip": "16/60 — 숫자 강세 마지막 훈련.",
+     "audios": [
+      "audio/listening/cant-numbers_07_a.mp3",
+      "audio/listening/cant-numbers_07_b.mp3"
+     ],
+     "stim": 0
+    }
+   ]
+  },
+  {
+   "id": "connected",
+   "icon": "🔗",
+   "title": "연결·축약 — gonna·wanna",
+   "desc": "실제 회화는 단어가 붙어서 들립니다. 문장 전체의 리듬 속에서 다른 부분을 잡아내세요.",
+   "items": [
+    {
+     "options": [
+      "I'm gonna order room service.",
+      "I'm gonna pay by card."
+     ],
+     "tip": "gonna = going to. 마지막 내용을 놓치지 마세요.",
+     "audios": [
+      "audio/listening/connected_01_a.mp3",
+      "audio/listening/connected_01_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "We're gonna leave early tomorrow.",
+      "We're gonna leave after breakfast."
+     ],
+     "tip": "leave 이후가 다릅니다.",
+     "audios": [
+      "audio/listening/connected_02_a.mp3",
+      "audio/listening/connected_02_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "Do you wanna split the bill?",
+      "Do you wanna take a taxi?"
+     ],
+     "tip": "wanna = want to. 뒤 부분이 다른 한 문장.",
+     "audios": [
+      "audio/listening/connected_03_a.mp3",
+      "audio/listening/connected_03_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "I'm kinda tired tonight.",
+      "I'm kinda hungry tonight."
+     ],
+     "tip": "kinda = kind of — ‘카이너’처럼 들립니다.",
+     "audios": [
+      "audio/listening/connected_04_a.mp3",
+      "audio/listening/connected_04_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "I gotta catch the six a.m. train.",
+      "I gotta catch the eight a.m. train."
+     ],
+     "tip": "gotta = got to. 숫자를 잡아내세요.",
+     "audios": [
+      "audio/listening/connected_05_a.mp3",
+      "audio/listening/connected_05_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "Can you give me a hand with this bag?",
+      "Can you hold this bag for me?"
+     ],
+     "tip": "둘 다 가능한 요청. 들은 쪽을 고르세요.",
+     "audios": [
+      "audio/listening/connected_06_a.mp3",
+      "audio/listening/connected_06_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "I'd like a table for two, please.",
+      "I'd like a room for two nights, please."
+     ],
+     "tip": "레스토랑 vs 호텔 — 최악의 오해 방지 훈련.",
+     "audios": [
+      "audio/listening/connected_07_a.mp3",
+      "audio/listening/connected_07_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "Where does the airport bus leave from?",
+      "Where does the airport bus go?"
+     ],
+     "tip": "출발지 vs 목적지. 마지막 단어에 집중.",
+     "audios": [
+      "audio/listening/connected_08_a.mp3",
+      "audio/listening/connected_08_b.mp3"
+     ],
+     "stim": 1
+    }
+   ]
+  },
+  {
+   "id": "stress",
+   "icon": "🥁",
+   "title": "강세 위치 — desert·dessert",
+   "desc": "스트레스 받는 음절이 뜻 바꿉니다. 철자·강세로 다른 쌍둥이 단어 훈련.",
+   "items": [
+    {
+     "options": [
+      "The dessert was sweet.",
+      "The desert is very hot."
+     ],
+     "tip": "디’저트(후식) vs ‘데저트(사막) — 강세 위치로 구별.",
+     "audios": [
+      "audio/listening/stress_01_a.mp3",
+      "audio/listening/stress_01_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "Please wash your hands.",
+      "I wish to check in now."
+     ],
+     "tip": "wash /ɒ/ ‘워슈’ vs wish /ɪ/ ‘위시’ — 한국 귀에 같은 소리로 들린다.",
+     "audios": [
+      "audio/listening/stress_02_a.mp3",
+      "audio/listening/stress_02_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "I can buy it now.",
+      "Goodbye for now."
+     ],
+     "tip": "buy와 bye/by는 동음 — 문맥으로 잡으세요.",
+     "audios": [
+      "audio/listening/stress_03_a.mp3",
+      "audio/listening/stress_03_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "The room is very quiet.",
+      "It's quite good."
+     ],
+     "tip": "quiet ‘퀘럿’ 2음절로 축약, quite는 ‘콰잇’ 1음절.",
+     "audios": [
+      "audio/listening/stress_04_a.mp3",
+      "audio/listening/stress_04_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "Can you record my voice?",
+      "The record is on the desk."
+     ],
+     "tip": "동사 reCORD(강세 뒤) vs 명사 REcord(강세 앞).",
+     "audios": [
+      "audio/listening/stress_05_a.mp3",
+      "audio/listening/stress_05_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "I accept cash only.",
+      "Everyone except the manager."
+     ],
+     "tip": "accept 받다 vs except 제외하다 — t 개수까지 다른 발음.",
+     "audios": [
+      "audio/listening/stress_06_a.mp3",
+      "audio/listening/stress_06_b.mp3"
+     ],
+     "stim": 0
+    }
+   ]
+  },
+  {
+   "id": "kl-lang",
+   "icon": "🗣️",
+   "title": "r·l, f, th 구별 듣기",
+   "desc": "한국어 ㄹ·ㅍ·ㅅ에 덮여버리는 소리들. 발음 교정보다 ‘구별해서 듣기’가 먼저입니다.",
+   "items": [
+    {
+     "options": [
+      "I ordered the rice.",
+      "I found lice in my bed."
+     ],
+     "tip": "rice(ㄹ+r 섞은 것) vs lice(순수 l) — r/l 첫음절 훈련.",
+     "audios": [
+      "audio/listening/kl-lang_01_a.mp3",
+      "audio/listening/kl-lang_01_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "Turn right at the corner.",
+      "Turn on the light."
+     ],
+     "tip": "r과 l. right은 혀가 어디에도 닿지 않습니다.",
+     "audios": [
+      "audio/listening/kl-lang_02_a.mp3",
+      "audio/listening/kl-lang_02_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "What do you think?",
+      "What is this thing?",
+      "Can you see the sink?"
+     ],
+     "tip": "th /θ/, ng /ŋ/, s — think·thing·sink은 한국 귀 최종 보스.",
+     "audios": [
+      "audio/listening/kl-lang_03_a.mp3",
+      "audio/listening/kl-lang_03_b.mp3",
+      "audio/listening/kl-lang_03_c.mp3"
+     ],
+     "stim": 2
+    },
+    {
+     "options": [
+      "Is breakfast free?",
+      "There is a tree outside."
+     ],
+     "tip": "free는 f 입술+r, tree는 ㄹ+r. 자음 뒤의 r이 가장 어렵다.",
+     "audios": [
+      "audio/listening/kl-lang_04_a.mp3",
+      "audio/listening/kl-lang_04_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "The view is very nice.",
+      "I'd like some berry jam."
+     ],
+     "tip": "very /v/ 는 아래 입술을 물듯, berry /b/ 는 두 입술.",
+     "audios": [
+      "audio/listening/kl-lang_05_a.mp3",
+      "audio/listening/kl-lang_05_b.mp3"
+     ],
+     "stim": 1
+    },
+    {
+     "options": [
+      "This is the best team in the world.",
+      "Can you say that word again?"
+     ],
+     "tip": "world(입술 동그랗게 r로 끝) vs word. 한국인 최고 난제.",
+     "audios": [
+      "audio/listening/kl-lang_06_a.mp3",
+      "audio/listening/kl-lang_06_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "He is very thin.",
+      "She is a teen."
+     ],
+     "tip": "thin /θ/ vs teen /t/ — ‘띤’이 되지 않게 혀를 내밀어 보세요.",
+     "audios": [
+      "audio/listening/kl-lang_07_a.mp3",
+      "audio/listening/kl-lang_07_b.mp3"
+     ],
+     "stim": 0
+    },
+    {
+     "options": [
+      "We can fly at six.",
+      "Do you want to fry now?",
+      "Can you try the fries?"
+     ],
+     "tip": "fly /fl/ vs fry /fr/ — ‘플라/푸라’가 아니라 f 후 ㄹ·r의 차이.",
+     "audios": [
+      "audio/listening/kl-lang_08_a.mp3",
+      "audio/listening/kl-lang_08_b.mp3",
+      "audio/listening/kl-lang_08_c.mp3"
+     ],
+     "stim": 0
+    }
+   ]
+  }
+ ]
+}

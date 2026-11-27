@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css?v=6">
+<title>리스닝 짐 - English Talk</title>
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== deck list ===== -->
+  <div id="home">
+    <div class="topbar">
+      <a class="back" href="index.html">← 메인</a>
+      <span class="crumb">Listening Gym</span>
+    </div>
+    <header>
+      <h1>🏋️ 리스닝 짐</h1>
+      <p>한국 사람이 제일 못 듣는 7가지 소리</p>
+    </header>
+    <p class="note">음을 고르면 정답·발음 팁이 열립니다. 진도는 이 기기에 저장됩니다.</p>
+    <div class="progress" id="lg-overall"></div>
+    <div id="decks"></div>
+  </div>
+
+  <!-- ===== quiz ===== -->
+  <div id="quiz" style="display:none">
+    <div class="topbar">
+      <a class="back" href="listening.html">← 데크</a>
+      <span class="crumb" id="q-crumb"></span>
+    </div>
+    <div class="progress">
+      <div class="progress-text" id="q-count"></div>
+      <div class="track"><div class="fill" id="q-fill"></div></div>
+    </div>
+
+    <div class="quiz-stage">
+      <button class="quiz-play" id="playBtn">🔊</button>
+      <div class="quiz-sub" id="playHint">탭해서 듣기</div>
+      <div class="quiz-tools">
+        <button class="quiz-slow" id="slowBtn">🐢 느리게</button>
+      </div>
+    </div>
+
+    <div id="options"></div>
+
+    <div class="quiz-result" id="result" style="display:none">
+      <div class="quiz-verdict" id="verdict"></div>
+      <div class="quiz-tip" id="tip"></div>
+      <button class="recommend" id="nextBtn" style="margin-top:12px">다음</button>
+    </div>
+
+    <!-- ===== finished ===== -->
+    <div id="done" style="display:none">
+      <div class="quiz-final">
+        <div class="quiz-score" id="scoreBig"></div>
+        <div class="quiz-score-sub" id="scoreSub"></div>
+      </div>
+      <div id="missed"></div>
+      <div class="page-nav" style="margin-top:16px">
+        <a href="listening.html">데크 목록</a>
+        <a href="#" id="retryBtn">처음부터 다시</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>제작: hyundam</footer>
+</div>
+
+<script>
+var DECKS = null;
+var STORE = 'et_listening_v1';
+var audio = null;
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function progress() {
+  try { return JSON.parse(localStorage.getItem(STORE) || '{}'); } catch (e) { return {}; }
+}
+function saveProgress(p) { localStorage.setItem(STORE, JSON.stringify(p)); }
+function deckDone(id, n) {
+  var p = progress()[id];
+  if (!p) return 0;
+  var c = 0; for (var k in p) if (p[k]) c++;
+  return Math.min(c, n);
+}
+
+/* ---------- deck list ---------- */
+function paintHome() {
+  var total = 0, cleared = 0, html = '';
+  for (var i = 0; i < DECKS.length; i++) {
+    var d = DECKS[i];
+    var done = deckDone(d.id, d.items.length);
+    total += d.items.length; cleared += done;
+    var pct = Math.round(done / d.items.length * 100);
+    html +=
+      '<div class="card' + (done === d.items.length ? ' done' : '') + '">' +
+      '<a href="listening.html?deck=' + encodeURIComponent(d.id) + '">' +
+      '<div class="title-row"><span class="badge">' + d.icon + '</span><h2>' + esc(d.title) + '</h2>' +
+      '<span class="count">' + d.items.length + '문제</span></div>' +
+      '<p>' + esc(d.desc) + '</p>' +
+      '<div class="card-foot"><div class="track"><div class="fill" style="width:' + pct + '%"></div></div>' +
+      '<span class="num">' + done + '/' + d.items.length + '</span></div>' +
+      '</a></div>';
+  }
+  document.getElementById('decks').innerHTML = html;
+  document.getElementById('lg-overall').innerHTML =
+    '<div class="progress-text">🏋️ 전체 클리어 ' + cleared + ' / ' + total +
+    ' 문항 (' + Math.round(cleared / total * 100) + '%)</div>' +
+    '<div class="track"><div class="fill" style="width:' + Math.round(cleared / total * 100) + '%"></div></div>';
+}
+
+/* ---------- quiz ---------- */
+var deck = null, order = [], pos = 0, firstTry = null, misses = [], answered = null;
+
+function startDeck(d) {
+  deck = d; pos = 0; misses = [];
+  firstTry = progress()[d.id] || {};
+  order = [];
+  for (var i = 0; i < d.items.length; i++) order.push(i);
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('quiz').style.display = '';
+  document.getElementById('done').style.display = 'none';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('q-crumb').textContent = d.icon + ' ' + d.title;
+  slow = false;
+  document.getElementById('slowBtn').classList.remove('on');
+  nextQuestion();
+}
+
+var slow = false;
+
+function nextQuestion() {
+  answered = null;
+  document.getElementById('result').style.display = 'none';
+  if (pos >= order.length) return finish();
+  var item = deck.items[order[pos]];
+  document.getElementById('q-count').textContent = (pos + 1) + ' / ' + order.length;
+  document.getElementById('q-fill').style.width = Math.round(pos / order.length * 100) + '%';
+  document.getElementById('playHint').textContent = '탭해서 듣기';
+  var html = '';
+  for (var i = 0; i < item.options.length; i++) {
+    html += '<button class="quiz-opt" data-i="' + i + '">' + esc(item.options[i]) + '</button>';
+  }
+  var box = document.getElementById('options');
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.quiz-opt');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener('click', function () { answer(parseInt(this.getAttribute('data-i'), 10)); });
+  }
+  playItem(item, item.stim);
+}
+
+function playItem(item, oi) {
+  if (audio) { audio.pause(); }
+  audio = new Audio(item.audios[oi]);
+  audio.playbackRate = slow ? 0.65 : 1.0;
+  audio.play().then(function () {
+    document.getElementById('playHint').textContent = '한 번 더 탭하면 다시 듣기';
+  }).catch(function () {
+    document.getElementById('playHint').textContent = '🔊 탭해서 재생';
+  });
+}
+
+function answer(i) {
+  if (answered !== null) return;
+  answered = i;
+  var item = deck.items[order[pos]];
+  var correct = (i === item.stim);
+  if (audio) audio.pause();
+  var btns = document.getElementById('options').querySelectorAll('.quiz-opt');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].classList.add('locked');
+    if (j === item.stim) btns[j].classList.add('right');
+    if (j === i && !correct) btns[j].classList.add('wrong');
+  }
+  var store = progress();
+  var dp = store[deck.id] || {};
+  if (correct && firstTry[order[pos]] !== false) dp[order[pos]] = true;
+  else if (!correct) { dp[order[pos]] = false; }
+  store[deck.id] = dp; saveProgress(store);
+
+  var v = document.getElementById('verdict');
+  if (correct) {
+    v.textContent = '✔ 정답입니다'; v.className = 'quiz-verdict ok';
+  } else {
+    v.textContent = '✖ 들은 건 이것: ' + item.options[item.stim];
+    v.className = 'quiz-verdict no';
+    misses.push({ item: item, at: order[pos] });
+  }
+  document.getElementById('tip').textContent = item.tip || '';
+  document.getElementById('result').style.display = '';
+  document.getElementById('nextBtn').textContent = (pos === order.length - 1) ? '결과 보기' : '다음';
+}
+
+function finish() {
+  document.getElementById('options').innerHTML = '';
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('q-fill').style.width = '100%';
+  document.getElementById('q-count').textContent = '완료';
+  var cleared = 0, dp = (progress() || {})[deck.id] || {};
+  for (var k in dp) if (dp[k]) cleared++;
+  document.getElementById('scoreBig').textContent = deck.icon + ' ' + cleared + ' / ' + deck.items.length;
+  document.getElementById('scoreSub').textContent =
+    cleared === deck.items.length ? '완벽합니다 — 모두 첫 시도에 맞혔어요'
+    : '첫 시도에 맞힌 개수 · 틀린 건 다시 틀려도 다시 연습돼요';
+  var html = '';
+  for (var m = 0; m < misses.length; m++) {
+    var it = misses[m].item;
+    html += '<div class="card"><div style="padding:14px 16px">' +
+      '<div class="en" style="font-size:15px;margin-bottom:2px">' + esc(it.options[it.stim]) + '</div>' +
+      '<div class="ko" style="font-size:13px;margin-bottom:8px">' + esc(it.tip || '') + '</div>' +
+      '<button class="replay-miss" data-m="' + m + '">🔊 다시 듣기</button>' +
+      '</div></div>';
+  }
+  var box = document.getElementById('missed');
+  box.innerHTML = html;
+  var btns = box.querySelectorAll('.replay-miss');
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener('click', function () {
+      var it = misses[parseInt(this.getAttribute('data-m'), 10)].item;
+      playItem(it, it.stim);
+    });
+  }
+  document.getElementById('done').style.display = '';
+  document.getElementById('quiz').style.display = '';
+  document.querySelector('.quiz-stage').style.display = 'none';
+}
+
+/* ---------- boot ---------- */
+fetch('data/listening.json').then(function (r) { return r.json(); }).then(function (data) {
+  DECKS = data.decks;
+  var want = new URLSearchParams(location.search).get('deck');
+  if (want) {
+    for (var i = 0; i < DECKS.length; i++) {
+      if (DECKS[i].id === want) return startDeck(DECKS[i]);
+    }
+  }
+  paintHome();
+});
+
+document.getElementById('playBtn').addEventListener('click', function () {
+  if (answered !== null || !deck) return;
+  var item = deck.items[order[pos]];
+  if (audio) audio.pause();
+  audio = new Audio(item.audios[item.stim]);
+  audio.playbackRate = slow ? 0.65 : 1.0;
+  audio.play().catch(function () {});
+});
+document.getElementById('slowBtn').addEventListener('click', function () {
+  slow = !slow;
+  this.classList.toggle('on', slow);
+  if (audio) audio.playbackRate = slow ? 0.65 : 1.0;
+});
+document.getElementById('nextBtn').addEventListener('click', function () {
+  pos++; nextQuestion();
+});
+document.getElementById('retryBtn').addEventListener('click', function (e) {
+  e.preventDefault();
+  var store = progress(); delete store[deck.id]; saveProgress(store);
+  document.querySelector('.quiz-stage').style.display = '';
+  startDeck(deck);
+});
+window.addEventListener('pageshow', function (e) {
+  if (e.persisted && !new URLSearchParams(location.search).get('deck')) paintHome();
+});
+</script>
+<script src="pwa.js"></script>
+</body>
+</html>
