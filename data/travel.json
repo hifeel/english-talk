@@ -1,1793 +1,1861 @@
 {
- "key": "travel",
- "scenarios": [
-  {
-   "key": "travel_booking",
-   "title": "신규 예약 (New Reservation)",
-   "subtitle": "객실 종류 선택, 요금, 취소 규정",
-   "dialogues": [
+  "key": "travel",
+  "scenarios": [
     {
-     "speaker": "Guest",
-     "en": "I'd like to book a room for two nights starting next Friday.",
-     "ko": "다음 주 금요일부터 2박 예약하고 싶습니다.",
-     "audio": "audio/travel_booking_1_1.mp3"
+      "key": "travel_booking",
+      "title": "신규 예약 (New Reservation)",
+      "subtitle": "객실 종류 선택, 요금, 취소 규정",
+      "dialogues": [
+        {
+          "speaker": "Guest",
+          "en": "I'd like to book a room for two nights starting next Friday.",
+          "ko": "다음 주 금요일부터 2박 예약하고 싶습니다.",
+          "audio": "audio/travel_booking_1_1.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Certainly. What type of room would you prefer? We have standard, deluxe, and suite.",
+          "ko": "물론입니다. 어떤 객실을 원하시나요? 스탠다드, 디럭스, 스위트가 있습니다.",
+          "audio": "audio/travel_booking_1_2.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "I'll take a deluxe room with a city view, please.",
+          "ko": "시티뷰가 있는 디럭스룸으로 부탁합니다.",
+          "audio": "audio/travel_booking_1_3.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Great choice. That'll be one hundred eighty dollars per night. Would you like me to proceed with the reservation?",
+          "ko": "훌륭한 선택이세요. 1박당 180달러입니다. 예약을 진행할까요?",
+          "audio": "audio/travel_booking_1_4.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "Yes, please. Can I cancel or modify the reservation later if needed?",
+          "ko": "네, 부탁합니다. 나중에 필요하면 예약 취소나 변경이 가능한가요?",
+          "audio": "audio/travel_booking_1_5.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "You can modify or cancel up to twenty-four hours before check-in with no charge.",
+          "ko": "체크인 24시간 전까지는 무료로 변경이나 취소가 가능합니다.",
+          "audio": "audio/travel_booking_1_6.mp3"
+        }
+      ],
+      "icon": "🛎️"
     },
     {
-     "speaker": "Receptionist",
-     "en": "Certainly. What type of room would you prefer? We have standard, deluxe, and suite.",
-     "ko": "물론입니다. 어떤 객실을 원하시나요? 스탠다드, 디럭스, 스위트가 있습니다.",
-     "audio": "audio/travel_booking_1_2.mp3"
+      "key": "travel_booking_availability",
+      "title": "빈방 문의 (Checking Availability)",
+      "subtitle": "당일 예약, 조식 포함, 주차",
+      "dialogues": [
+        {
+          "speaker": "Guest",
+          "en": "Do you have any rooms available for this weekend?",
+          "ko": "이번 주말에 빈 방이 있나요?",
+          "audio": "audio/travel_booking_2_1.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Let me check. We have a few rooms left. Would you like a single or double bed?",
+          "ko": "확인해보겠습니다. 방이 몇 개 남아 있습니다. 싱글 베드와 더블 베드 중 어떤 걸 원하시나요?",
+          "audio": "audio/travel_booking_2_2.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "A double bed, please. Is breakfast included?",
+          "ko": "더블 베드로 부탁합니다. 조식이 포함되어 있나요?",
+          "audio": "audio/travel_booking_2_3.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Yes, complimentary breakfast is included for all guests. The buffet opens at seven AM.",
+          "ko": "네, 모든 투숙객에게 무료 조식이 제공됩니다. 뷔페는 오전 7시에 시작됩니다.",
+          "audio": "audio/travel_booking_2_4.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "Perfect. I also need parking. Do you have a parking lot?",
+          "ko": "좋네요. 주차도 필요한데 주차장이 있나요?",
+          "audio": "audio/travel_booking_2_5.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "We have underground parking for twenty dollars per day. I'll reserve a spot for you.",
+          "ko": "지하 주차장이 있으며 1일당 20달러입니다. 자리 하나 예약해두겠습니다.",
+          "audio": "audio/travel_booking_2_6.mp3"
+        }
+      ],
+      "icon": "🔍"
     },
     {
-     "speaker": "Guest",
-     "en": "I'll take a deluxe room with a city view, please.",
-     "ko": "시티뷰가 있는 디럭스룸으로 부탁합니다.",
-     "audio": "audio/travel_booking_1_3.mp3"
+      "key": "travel_booking_change",
+      "title": "예약 변경 (Changing a Booking)",
+      "subtitle": "날짜 변경, 예약 번호, 요금 확인",
+      "dialogues": [
+        {
+          "speaker": "Guest",
+          "en": "Hi, I made a reservation last week, but I need to change the dates.",
+          "ko": "안녕하세요, 지난주에 예약했는데 날짜를 변경해야 합니다.",
+          "audio": "audio/travel_booking_3_1.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Of course. May I have your name and reservation number?",
+          "ko": "물론이죠. 이름과 예약 번호를 알려주시겠어요?",
+          "audio": "audio/travel_booking_3_2.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "The name is Park. Reservation number is BK twenty-four fifty-eight. Can I move it to the following week?",
+          "ko": "이름은 박입니다. 예약 번호는 BK-2458입니다. 다음 주로 변경 가능한가요?",
+          "audio": "audio/travel_booking_3_3.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Let me check availability. Yes, we have the same room type available next week. I've updated your reservation.",
+          "ko": "가능 여부를 확인하겠습니다. 네, 다음 주에 같은 객실 유형이 가능합니다. 예약을 변경했습니다.",
+          "audio": "audio/travel_booking_3_4.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "Thank you. Will the rate stay the same?",
+          "ko": "감사합니다. 요금은 그대로인가요?",
+          "audio": "audio/travel_booking_3_5.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Yes, the rate remains at one hundred eighty dollars per night. You'll receive a confirmation email shortly.",
+          "ko": "네, 1박당 180달러로 유지됩니다. 곧 확인 이메일을 받으실 겁니다.",
+          "audio": "audio/travel_booking_3_6.mp3"
+        }
+      ],
+      "icon": "📅"
     },
     {
-     "speaker": "Receptionist",
-     "en": "Great choice. That'll be one hundred eighty dollars per night. Would you like me to proceed with the reservation?",
-     "ko": "훌륭한 선택이세요. 1박당 180달러입니다. 예약을 진행할까요?",
-     "audio": "audio/travel_booking_1_4.mp3"
+      "key": "travel_booking_cancel",
+      "title": "예약 취소 (Cancelling a Booking)",
+      "subtitle": "취소 수수료, 환불, 재예약",
+      "dialogues": [
+        {
+          "speaker": "Guest",
+          "en": "I need to cancel my reservation. Something came up.",
+          "ko": "예약을 취소해야 합니다. 갑작스러운 일이 생겼어요.",
+          "audio": "audio/travel_booking_4_1.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "I'm sorry to hear that. May I ask your name and check-in date?",
+          "ko": "안타깝네요. 이름과 체크인 날짜를 여쭤봐도 될까요?",
+          "audio": "audio/travel_booking_4_2.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "My name is Lee. The check-in is scheduled for December twentieth.",
+          "ko": "이름은 이입니다. 체크인은 12월 20일로 예정되어 있습니다.",
+          "audio": "audio/travel_booking_4_3.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "I found your reservation. Since it's more than forty-eight hours before check-in, there's no cancellation fee.",
+          "ko": "예약을 찾았습니다. 체크인 48시간 이상 전이므로 취소 수수료는 없습니다.",
+          "audio": "audio/travel_booking_4_4.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "Good. Can I rebook for a different period later?",
+          "ko": "다행이네요. 나중에 다른 기간으로 다시 예약할 수 있나요?",
+          "audio": "audio/travel_booking_4_5.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Of course! Feel free to book again anytime. We'll be happy to have you.",
+          "ko": "물론이죠! 언제든 다시 예약해주세요. 기꺼이 모시겠습니다.",
+          "audio": "audio/travel_booking_4_6.mp3"
+        }
+      ],
+      "icon": "❌"
     },
     {
-     "speaker": "Guest",
-     "en": "Yes, please. Can I cancel or modify the reservation later if needed?",
-     "ko": "네, 부탁합니다. 나중에 필요하면 예약 취소나 변경이 가능한가요?",
-     "audio": "audio/travel_booking_1_5.mp3"
+      "key": "travel_booking_rates",
+      "title": "요금 문의 (Rates & Promotions)",
+      "subtitle": "객실 요금, 할인, 취소 정책",
+      "dialogues": [
+        {
+          "speaker": "Guest",
+          "en": "Could you tell me about your room rates and any current promotions?",
+          "ko": "객실 요금과 현재 프로모션이 있으면 알려주시겠어요?",
+          "audio": "audio/travel_booking_5_1.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Standard rooms start at one hundred twenty dollars, deluxe at one hundred eighty, and suites at three hundred per night. We have a twenty percent discount for stays of five nights or more.",
+          "ko": "스탠다드 120달러, 디럭스 180달러, 스위트 300달러부터입니다. 5박 이상 투숙 시 20% 할인이 있습니다.",
+          "audio": "audio/travel_booking_5_2.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "That's a great deal. Does that apply to the deluxe room?",
+          "ko": "좋은 혜택이네요. 디럭스룸에도 적용되나요?",
+          "audio": "audio/travel_booking_5_3.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Yes, it does. So a five-night stay in a deluxe room would be seven hundred twenty dollars instead of nine hundred.",
+          "ko": "네, 적용됩니다. 디럭스룸 5박 기준으로 900달러 대신 720달러입니다.",
+          "audio": "audio/travel_booking_5_4.mp3"
+        },
+        {
+          "speaker": "Guest",
+          "en": "Excellent. I'd also like to know about your cancellation policy.",
+          "ko": "훌륭합니다. 취소 정책도 알고 싶습니다.",
+          "audio": "audio/travel_booking_5_5.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Free cancellation up to forty-eight hours before check-in. Within forty-eight hours, the first night is charged.",
+          "ko": "체크인 48시간 전까지 무료 취소 가능하며, 48시간 이내는 첫째 밤 요금이 부과됩니다.",
+          "audio": "audio/travel_booking_5_6.mp3"
+        }
+      ],
+      "icon": "💰"
     },
     {
-     "speaker": "Receptionist",
-     "en": "You can modify or cancel up to twenty-four hours before check-in with no charge.",
-     "ko": "체크인 24시간 전까지는 무료로 변경이나 취소가 가능합니다.",
-     "audio": "audio/travel_booking_1_6.mp3"
+      "key": "travel_tips",
+      "title": "환전 (Exchanging Money)",
+      "subtitle": "환전소 위치, 환율 비교, 현금",
+      "dialogues": [
+        {
+          "speaker": "You",
+          "en": "Where can I exchange currency around here?",
+          "ko": "여기서 환전할 수 있는 곳이 어디인가요?",
+          "audio": "audio/travel_tips_1_1.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "There's a currency exchange booth two blocks east of the train station.",
+          "ko": "기차역에서 동쪽으로 두 블록에 환전소가 있습니다.",
+          "audio": "audio/travel_tips_1_2.mp3"
+        },
+        {
+          "speaker": "You",
+          "en": "Is the exchange rate better at the airport or in the city?",
+          "ko": "공항이나 시내 중 환율이 어디가 더 좋나요?",
+          "audio": "audio/travel_tips_1_3.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "The city rates are usually better. Avoid exchanging at the airport. Their fees are higher.",
+          "ko": "시내 환율이 보통 더 좋습니다. 공항에서는 환전하지 않는 게 좋아요. 수수료가 더 비쌉니다.",
+          "audio": "audio/travel_tips_1_4.mp3"
+        },
+        {
+          "speaker": "You",
+          "en": "How much cash should I carry daily?",
+          "ko": "하루에 현금을 얼마나 가지고 다니면 좋을까요?",
+          "audio": "audio/travel_tips_1_5.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "I'd suggest around thirty to fifty dollars in cash. Most places accept credit cards now.",
+          "ko": "현금으로 30~50달러 정도 가지고 다니는 게 좋습니다. 요즘 대부분의 가게에서 신용카드를 받습니다.",
+          "audio": "audio/travel_tips_1_6.mp3"
+        }
+      ],
+      "icon": "💱"
+    },
+    {
+      "key": "travel_atm",
+      "title": "ATM & 카드 (ATM & Card Trouble)",
+      "subtitle": "인출 수수료, 카드 회수, 결제 차단, 한도",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Is there an ATM nearby that takes foreign cards?",
+          "ko": "근처에 해외 카드가 되는 ATM이 있나요?",
+          "audio": "audio/travel_atm_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "There's one inside the bank across the street. It takes Visa and Mastercard.",
+          "ko": "길 건너 은행 안에 있습니다. 비자와 마스터카드가 됩니다.",
+          "audio": "audio/travel_atm_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Does it charge a fee for withdrawals?",
+          "ko": "인출할 때 수수료가 붙나요?",
+          "audio": "audio/travel_atm_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Three dollars here, and your own bank may add one on top.",
+          "ko": "여기서는 3달러이고, 본인 은행에서 별도로 더 붙일 수 있습니다.",
+          "audio": "audio/travel_atm_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "The machine kept my card. It never came back out.",
+          "ko": "기계가 카드를 먹었어요. 다시 안 나옵니다.",
+          "audio": "audio/travel_atm_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "That happens when the card sits too long. Which machine was it?",
+          "ko": "카드를 오래 두면 그렇게 됩니다. 어느 기계였나요?",
+          "audio": "audio/travel_atm_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "The one by the entrance, about five minutes ago.",
+          "ko": "입구 옆에 있는 거요, 5분쯤 전입니다.",
+          "audio": "audio/travel_atm_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "We open it at nine tomorrow. Bring your passport to collect it.",
+          "ko": "내일 9시에 기계를 엽니다. 여권을 가지고 찾으러 오세요.",
+          "audio": "audio/travel_atm_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "My card was declined, but there's money in the account.",
+          "ko": "카드가 승인 거절됐는데 계좌에는 잔액이 있어요.",
+          "audio": "audio/travel_atm_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Overseas payments are often blocked as a precaution. Have you called your bank?",
+          "ko": "해외 결제는 예방 차원에서 차단되는 경우가 많습니다. 은행에 전화해 보셨나요?",
+          "audio": "audio/travel_atm_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Not yet. Is there a number I can call from here?",
+          "ko": "아직요. 여기서 전화할 수 있는 번호가 있나요?",
+          "audio": "audio/travel_atm_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "It's on the back of the card. Tell them the dates you're travelling.",
+          "ko": "카드 뒷면에 있습니다. 여행 기간을 알려주세요.",
+          "audio": "audio/travel_atm_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "The ATM says I've reached my daily limit. Can I take out more?",
+          "ko": "ATM에서 하루 한도에 도달했다고 나와요. 더 인출할 수 있나요?",
+          "audio": "audio/travel_atm_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Not until tomorrow, unless your bank raises the limit for you.",
+          "ko": "은행에서 한도를 올려주지 않는 한 내일까지는 안 됩니다.",
+          "audio": "audio/travel_atm_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can I get cash over the counter with my passport instead?",
+          "ko": "대신 창구에서 여권으로 현금을 받을 수 있나요?",
+          "audio": "audio/travel_atm_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, with your card and passport. There's a one percent fee.",
+          "ko": "네, 카드와 여권이 있으면 됩니다. 수수료는 1퍼센트입니다.",
+          "audio": "audio/travel_atm_16.mp3"
+        }
+      ],
+      "icon": "🏧"
+    },
+    {
+      "key": "travel_laundry",
+      "title": "코인 세탁방 (Laundromat)",
+      "subtitle": "기계 사용법, 세제, 건조, 대행 서비스",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "How do I use these machines? It's my first time here.",
+          "ko": "이 기계는 어떻게 쓰나요? 여기 처음이에요.",
+          "audio": "audio/travel_laundry_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Load the drum, then pay at the panel on the wall with a card.",
+          "ko": "세탁조에 넣으시고 벽에 있는 결제기에서 카드로 계산하세요.",
+          "audio": "audio/travel_laundry_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need coins, or does it only take cards?",
+          "ko": "동전이 필요한가요, 아니면 카드만 되나요?",
+          "audio": "audio/travel_laundry_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Cards or the app. The coin machines were taken out last year.",
+          "ko": "카드나 앱이요. 동전 기계는 작년에 없앴습니다.",
+          "audio": "audio/travel_laundry_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is detergent included, or do I buy it separately?",
+          "ko": "세제가 포함인가요, 따로 사야 하나요?",
+          "audio": "audio/travel_laundry_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Separately. There's a vending machine by the door, two dollars a pod.",
+          "ko": "따로입니다. 문 옆 자판기에서 팔아요, 한 개에 2달러입니다.",
+          "audio": "audio/travel_laundry_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Which cycle should I use for normal clothes?",
+          "ko": "일반 옷은 어떤 코스로 돌려야 하나요?",
+          "audio": "audio/travel_laundry_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Warm, thirty minutes. Use cold if anything might run.",
+          "ko": "따뜻한 물로 30분이요. 물빠짐이 걱정되면 찬물로 하세요.",
+          "audio": "audio/travel_laundry_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How long does the dryer take?",
+          "ko": "건조기는 얼마나 걸리나요?",
+          "audio": "audio/travel_laundry_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Forty minutes, and heavy things like jeans may need a second round.",
+          "ko": "40분인데 청바지 같은 두꺼운 건 한 번 더 돌려야 할 수도 있어요.",
+          "audio": "audio/travel_laundry_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can I leave and come back, or should I wait here?",
+          "ko": "나갔다 와도 되나요, 아니면 여기서 기다려야 하나요?",
+          "audio": "audio/travel_laundry_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The app messages you when it finishes. Most people go for coffee.",
+          "ko": "끝나면 앱이 알려줍니다. 다들 커피 마시러 가세요.",
+          "audio": "audio/travel_laundry_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "The machine stopped halfway and my clothes are still wet.",
+          "ko": "기계가 중간에 멈췄는데 옷이 아직 젖어 있어요.",
+          "audio": "audio/travel_laundry_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Number seven does that. I'll move your load and refund the cycle.",
+          "ko": "7번이 가끔 그럽니다. 옷을 옮겨드리고 요금은 환불해 드릴게요.",
+          "audio": "audio/travel_laundry_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do you offer a drop-off service if I'm short on time?",
+          "ko": "시간이 없으면 맡기고 가는 서비스도 있나요?",
+          "audio": "audio/travel_laundry_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "We do. Two dollars a pound, washed and folded by five o'clock.",
+          "ko": "있습니다. 파운드당 2달러이고 5시까지 세탁해서 개어 드립니다.",
+          "audio": "audio/travel_laundry_16.mp3"
+        }
+      ],
+      "icon": "🧺"
+    },
+    {
+      "key": "travel_post",
+      "title": "우체국 & 배송 (Post Office)",
+      "subtitle": "해외 발송, 요금 비교, 세관 신고서, 조회",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "I'd like to send this box to South Korea.",
+          "ko": "이 상자를 한국으로 보내고 싶습니다.",
+          "audio": "audio/travel_post_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Let me weigh it. Four kilos, so it's forty-five dollars by air.",
+          "ko": "무게를 재보겠습니다. 4킬로라 항공편으로 45달러입니다.",
+          "audio": "audio/travel_post_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How long does that take to arrive?",
+          "ko": "도착까지 얼마나 걸리나요?",
+          "audio": "audio/travel_post_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Seven to ten days. Surface mail is half the price but six weeks.",
+          "ko": "7~10일이요. 선편은 절반 가격이지만 6주 걸립니다.",
+          "audio": "audio/travel_post_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need to fill out a customs form?",
+          "ko": "세관 신고서를 작성해야 하나요?",
+          "audio": "audio/travel_post_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, list what's inside and the value of each item.",
+          "ko": "네, 내용물과 각 물품의 가치를 적어주세요.",
+          "audio": "audio/travel_post_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "They're souvenirs and some clothes. What value should I put?",
+          "ko": "기념품과 옷인데요. 가치는 얼마로 적어야 하나요?",
+          "audio": "audio/travel_post_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "What you paid. Understating it can hold the parcel at customs.",
+          "ko": "실제 구매가로요. 낮춰 적으면 세관에 걸릴 수 있습니다.",
+          "audio": "audio/travel_post_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can I buy a box here, or should I bring my own?",
+          "ko": "여기서 상자를 살 수 있나요, 아니면 직접 가져와야 하나요?",
+          "audio": "audio/travel_post_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "We sell three sizes. The medium fits about five kilos.",
+          "ko": "세 가지 크기를 팝니다. 중간 크기가 5킬로 정도 들어가요.",
+          "audio": "audio/travel_post_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there anything I'm not allowed to send?",
+          "ko": "보내면 안 되는 물건이 있나요?",
+          "audio": "audio/travel_post_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "No liquids, batteries or food. Sealed cosmetics are usually fine.",
+          "ko": "액체, 배터리, 식품은 안 됩니다. 밀봉된 화장품은 대개 괜찮아요.",
+          "audio": "audio/travel_post_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can I track it once it's sent?",
+          "ko": "보낸 뒤에 배송 조회가 되나요?",
+          "audio": "audio/travel_post_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, the receipt has a tracking number for both countries.",
+          "ko": "네, 영수증에 양국에서 조회 가능한 운송장 번호가 있습니다.",
+          "audio": "audio/travel_post_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What happens if it doesn't arrive?",
+          "ko": "만약 도착하지 않으면 어떻게 되나요?",
+          "audio": "audio/travel_post_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Bring the receipt back. Insurance covers up to a hundred dollars.",
+          "ko": "영수증을 가지고 오세요. 보험으로 100달러까지 보상됩니다.",
+          "audio": "audio/travel_post_16.mp3"
+        }
+      ],
+      "icon": "📮"
+    },
+    {
+      "key": "travel_haircut",
+      "title": "미용실 (Haircut)",
+      "subtitle": "예약, 원하는 길이 설명, 가격, 팁",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Do you take walk-ins, or do I need an appointment?",
+          "ko": "예약 없이 가능한가요, 아니면 예약을 해야 하나요?",
+          "audio": "audio/travel_haircut_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "We can fit you in now. It's about a twenty-minute wait.",
+          "ko": "지금 가능합니다. 20분 정도 기다리시면 돼요.",
+          "audio": "audio/travel_haircut_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "That's fine. How much is a cut without the wash?",
+          "ko": "괜찮아요. 감기 없이 커트만 하면 얼마인가요?",
+          "audio": "audio/travel_haircut_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Thirty dollars, or forty with a wash and blow dry.",
+          "ko": "30달러이고, 샴푸와 드라이까지 하면 40달러입니다.",
+          "audio": "audio/travel_haircut_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Just a trim, please. Take about two centimetres off.",
+          "ko": "다듬기만 해주세요. 2센티미터 정도 잘라주세요.",
+          "audio": "audio/travel_haircut_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Would you like the length kept all round, or shorter at the back?",
+          "ko": "전체적으로 길이를 유지할까요, 아니면 뒤쪽을 짧게 할까요?",
+          "audio": "audio/travel_haircut_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Keep the length, but thin it out a little. It's very thick.",
+          "ko": "길이는 두고 숱만 조금 쳐주세요. 머리숱이 많아서요.",
+          "audio": "audio/travel_haircut_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Understood. And how would you like the fringe?",
+          "ko": "알겠습니다. 앞머리는 어떻게 해드릴까요?",
+          "audio": "audio/travel_haircut_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Leave the fringe as it is, please.",
+          "ko": "앞머리는 그대로 두세요.",
+          "audio": "audio/travel_haircut_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Of course. Do you part it on the left or the right?",
+          "ko": "네. 가르마는 왼쪽인가요, 오른쪽인가요?",
+          "audio": "audio/travel_haircut_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "On the left. Could you show me the back when you're done?",
+          "ko": "왼쪽이요. 다 되면 뒷모습을 보여주시겠어요?",
+          "audio": "audio/travel_haircut_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "I will. Let me know if you want anything adjusted.",
+          "ko": "그럼요. 고치고 싶은 데가 있으면 말씀해 주세요.",
+          "audio": "audio/travel_haircut_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "That looks great, thank you. Could you take a touch more off the sides?",
+          "ko": "아주 좋네요, 감사합니다. 옆머리만 조금 더 쳐주실 수 있나요?",
+          "audio": "audio/travel_haircut_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Certainly. There you go. How's that?",
+          "ko": "물론입니다. 됐습니다. 어떠세요?",
+          "audio": "audio/travel_haircut_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Perfect. Do people usually tip here?",
+          "ko": "완벽해요. 여기서는 보통 팁을 주나요?",
+          "audio": "audio/travel_haircut_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Fifteen to twenty percent is normal, but it's up to you.",
+          "ko": "15~20퍼센트가 보통이지만 손님 마음이에요.",
+          "audio": "audio/travel_haircut_16.mp3"
+        }
+      ],
+      "icon": "💇"
+    },
+    {
+      "key": "travel_tips_sim",
+      "title": "유심 구입 (Getting a SIM)",
+      "subtitle": "구입처, 데이터 요금제, 여권 등록",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "I just arrived and need to get a local SIM card. Where can I find one?",
+          "ko": "방금 도착했는데 현지 유심카드가 필요합니다. 어디서 살 수 있나요?",
+          "audio": "audio/travel_tips_2_1.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "You can get one at the airport or at any convenience store. There are prepaid tourist plans.",
+          "ko": "공항이나 편의점에서 살 수 있습니다. 선불 관광객 요금제가 있습니다.",
+          "audio": "audio/travel_tips_2_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What kind of data plan would you recommend for a week?",
+          "ko": "1주일 동안 사용할 어떤 데이터 요금제를 추천하시나요?",
+          "audio": "audio/travel_tips_2_3.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "A seven-day plan with ten gigabytes usually costs around fifteen dollars. That's enough for maps, social media, and video calls.",
+          "ko": "7일짜리 10GB 요금제는 보통 15달러 정도입니다. 지도, 소셜 미디어, 영상 통화에 충분합니다.",
+          "audio": "audio/travel_tips_2_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need to show my passport to buy a SIM card?",
+          "ko": "유심카드를 사려면 여권을 보여줘야 하나요?",
+          "audio": "audio/travel_tips_2_5.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Yes, you'll need your passport for registration. It's required by law.",
+          "ko": "네, 등록을 위해 여권이 필요합니다. 법률상 요구됩니다.",
+          "audio": "audio/travel_tips_2_6.mp3"
+        }
+      ],
+      "icon": "📱"
+    },
+    {
+      "key": "travel_tips_tipping",
+      "title": "팁 문화 (Tipping Customs)",
+      "subtitle": "식당, 택시, 호텔 팁 기준",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "How does tipping work in this country?",
+          "ko": "이 나라에서 팁은 어떻게 하나요?",
+          "audio": "audio/travel_tips_3_1.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "In restaurants, fifteen to twenty percent is standard. For taxis, rounding up is fine.",
+          "ko": "레스토랑에서는 15~20%가 일반적입니다. 택시는 요금을 올림하는 정도면 됩니다.",
+          "audio": "audio/travel_tips_3_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need to tip hotel staff like bellhops?",
+          "ko": "벨보이 같은 호텔 직원에게도 팁을 주나요?",
+          "audio": "audio/travel_tips_3_3.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Yes, about one to two dollars per bag is customary. For housekeeping, a few dollars per day is appreciated.",
+          "ko": "네, 가방당 1~2달러가 관례입니다. 하우스키핑에는 하루에 몇 달러 정도가 감사합니다.",
+          "audio": "audio/travel_tips_3_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What about coffee shops or fast food? Do I tip there?",
+          "ko": "카페나 패스트푸드에서는 팁을 주나요?",
+          "audio": "audio/travel_tips_3_5.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "It's not expected at counter service. But if there's a tip jar, feel free to drop in some change.",
+          "ko": "카운터 서비스에서는 기대하지 않습니다. 하지만 팁 저금통이 있으면 동전을 넣어도 됩니다.",
+          "audio": "audio/travel_tips_3_6.mp3"
+        }
+      ],
+      "icon": "💵"
+    },
+    {
+      "key": "travel_tips_etiquette",
+      "title": "현지 예절 (Local Etiquette)",
+      "subtitle": "기본 인사말, 금기, 흥정",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "I want to avoid looking like a tourist. What should I know about local customs?",
+          "ko": "관광객처럼 보이고 싶지 않습니다. 현지 예절에 대해 뭘 알아야 할까요?",
+          "audio": "audio/travel_tips_4_1.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Learn a few basic phrases like please and thank you. Locals really appreciate the effort.",
+          "ko": "please나 thank you 같은 기본 표현 몇 가지를 배우세요. 현지인들이 정말 좋아합니다.",
+          "audio": "audio/travel_tips_4_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Are there any taboos I should be careful about?",
+          "ko": "조심해야 할 금기 사항이 있나요?",
+          "audio": "audio/travel_tips_4_3.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Avoid pointing at people with your finger and don't speak loudly in public transport. Also, always remove shoes when entering someone's home.",
+          "ko": "사람을 손가락으로 가리키지 말고 대중교통에서 큰 소리로 말하지 마세요. 그리고 집에 들어갈 때 항상 신발을 벗으세요.",
+          "audio": "audio/travel_tips_4_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Should I bargain at markets?",
+          "ko": "시장에서 흥정해도 되나요?",
+          "audio": "audio/travel_tips_4_5.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Yes, bargaining is expected at street markets. Start at about fifty percent of the asking price and negotiate from there.",
+          "ko": "네, 재래시장에서는 흥정이 일반적입니다. Asking price의 약 50%에서 시작해서 협상하세요.",
+          "audio": "audio/travel_tips_4_6.mp3"
+        }
+      ],
+      "icon": "🙏"
+    },
+    {
+      "key": "travel_emergency",
+      "title": "여권 분실 (Lost Passport)",
+      "subtitle": "경찰 신고, 대사관 연락, 필요 서류",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Excuse me, I've lost my passport. What should I do?",
+          "ko": "실례합니다, 여권을 잃어버렸습니다. 어떻게 해야 하나요?",
+          "audio": "audio/travel_emergency_1_1.mp3"
+        },
+        {
+          "speaker": "Officer",
+          "en": "First, file a police report. Then contact your embassy or consulate immediately.",
+          "ko": "먼저 경찰 보고서를 작성하세요. 그런 다음 즉시 대사관이나 영사관에 연락하세요.",
+          "audio": "audio/travel_emergency_1_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Where is the nearest police station?",
+          "ko": "가장 가까운 경찰서가 어디인가요?",
+          "audio": "audio/travel_emergency_1_3.mp3"
+        },
+        {
+          "speaker": "Officer",
+          "en": "It's about a five-minute walk from here. I can give you directions or call someone to help.",
+          "ko": "여기서 걸어서 5분 정도 거리에 있습니다. 길을 안내해드릴 수도 있고 누군가를 불러 도움을 줄 수도 있습니다.",
+          "audio": "audio/travel_emergency_1_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need to bring any documents to the police station?",
+          "ko": "경찰서에 어떤 서류를 가져가야 하나요?",
+          "audio": "audio/travel_emergency_1_5.mp3"
+        },
+        {
+          "speaker": "Officer",
+          "en": "Bring any ID you have left, your hotel information, and travel itinerary. They'll need those for the report.",
+          "ko": "남은 신분증, 호텔 정보, 여행 일정을 가져가세요. 보고서에 필요합니다.",
+          "audio": "audio/travel_emergency_1_6.mp3"
+        }
+      ],
+      "icon": "🛂"
+    },
+    {
+      "key": "travel_emergency_medical",
+      "title": "응급 의료 (Medical Emergency)",
+      "subtitle": "응급 신고, 증상 설명, 보험 연락",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "I need medical help. My friend is having chest pains and difficulty breathing.",
+          "ko": "의료 도움이 필요합니다. 제 친구가 가슴통증과 호흡 곤란을 겪고 있습니다.",
+          "audio": "audio/travel_emergency_2_1.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Call nine-one-one immediately. Is he conscious? Can you describe the symptoms?",
+          "ko": "즉시 911에 전화하세요. 의식이 있나요? 증상을 설명해주세요.",
+          "audio": "audio/travel_emergency_2_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Yes, he's conscious but sweating heavily and looks pale.",
+          "ko": "네, 의식은 있지만 땀을 많이 흘리고 창백해 보입니다.",
+          "audio": "audio/travel_emergency_2_3.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Keep him seated and calm. Help is on the way. Do you know his blood type or any allergies?",
+          "ko": "앉은 채로 편히 쉬게 해주세요. 도움이 오고 있습니다. 혈액형이나 알레르기가 있나요?",
+          "audio": "audio/travel_emergency_2_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "He's allergic to penicillin. We have travel insurance. Should I call them too?",
+          "ko": "페니실린 알레르기가 있습니다. 여행 보험에 가입했는데 그들에게도 전화해야 하나요?",
+          "audio": "audio/travel_emergency_2_5.mp3"
+        },
+        {
+          "speaker": "Receptionist",
+          "en": "Yes, call your insurance company as well. They can help coordinate with the hospital.",
+          "ko": "네, 보험 회사에도 전화하세요. 병원과의 협조를 도와줄 수 있습니다.",
+          "audio": "audio/travel_emergency_2_6.mp3"
+        }
+      ],
+      "icon": "🚑"
+    },
+    {
+      "key": "travel_emergency_baggage",
+      "title": "수하물 분실 (Delayed Baggage)",
+      "subtitle": "수하물 태그, 도착 시간, 긴급 용품",
+      "dialogues": [
+        {
+          "speaker": "Passenger",
+          "en": "Excuse me, my luggage didn't come out on the baggage carousel. I've been waiting for thirty minutes.",
+          "ko": "실례합니다, 제 짐이 수화물 컨베이어에서 나오지 않았습니다. 30분째 기다리고 있어요.",
+          "audio": "audio/travel_emergency_3_1.mp3"
+        },
+        {
+          "speaker": "Agent",
+          "en": "I'm sorry about that. May I see your boarding pass and baggage claim tag?",
+          "ko": "죄송합니다. 탑승권과 수화물 찾는 태그를 보여주시겠어요?",
+          "audio": "audio/travel_emergency_3_2.mp3"
+        },
+        {
+          "speaker": "Passenger",
+          "en": "Here's my boarding pass. The tag number is BA forty-four seven twenty-nine.",
+          "ko": "여기 탑승권입니다. 태그 번호는 BA-44729입니다.",
+          "audio": "audio/travel_emergency_3_3.mp3"
+        },
+        {
+          "speaker": "Agent",
+          "en": "I can see your bag was loaded on a later flight. It will arrive within the next two hours. We'll deliver it to your hotel.",
+          "ko": "짐이 나중 비행기에 실렸습니다. 2시간 이내에 도착할 겁니다. 호텔로 배송해드리겠습니다.",
+          "audio": "audio/travel_emergency_3_4.mp3"
+        },
+        {
+          "speaker": "Passenger",
+          "en": "What about my essentials? I need my medication and clothes for tonight.",
+          "ko": "기본적인 필수품은 어떡하죠? 오늘 밤 필요한 약과 옷이 있습니다.",
+          "audio": "audio/travel_emergency_3_5.mp3"
+        },
+        {
+          "speaker": "Agent",
+          "en": "We can provide an emergency kit with toiletries and a change of clothes. You can also claim up to fifty dollars for immediate necessities.",
+          "ko": "세면도구와 갈아입을 옷이 포함된 비상 키트를 제공해드릴 수 있습니다. 즉시 필요한 물품에 대해 최대 50달러를 청구하실 수도 있습니다.",
+          "audio": "audio/travel_emergency_3_6.mp3"
+        }
+      ],
+      "icon": "🧳"
+    },
+    {
+      "key": "travel_emergency_theft",
+      "title": "소매치기 (Stolen Wallet)",
+      "subtitle": "도난 신고, 카드 정지, 긴급 현금",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Someone just stole my wallet on the subway. I need help.",
+          "ko": "지하철에서 누군가 제 지갑을 훔쳤습니다. 도움이 필요합니다.",
+          "audio": "audio/travel_emergency_4_1.mp3"
+        },
+        {
+          "speaker": "Officer",
+          "en": "I'm sorry to hear that. Did you see the person? Can you describe them?",
+          "ko": "안타깝네요. 그 사람을 봤나요? 묘사할 수 있나요?",
+          "audio": "audio/travel_emergency_4_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "It was a young man in a black jacket. He got off at the last station.",
+          "ko": "검은 재킷을 입은 젊은 남성이었습니다. 마지막 역에서 내렸습니다.",
+          "audio": "audio/travel_emergency_4_3.mp3"
+        },
+        {
+          "speaker": "Officer",
+          "en": "I'll file a report right away. You should also contact your bank immediately to cancel your cards.",
+          "ko": "즉시 보고서를 작성하겠습니다. 카드를 취소하기 위해 은행에도 즉시 연락해야 합니다.",
+          "audio": "audio/travel_emergency_4_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I don't have any money or cards now. What can I do?",
+          "ko": "이제 돈도 카드도 없습니다. 어떻게 하죠?",
+          "audio": "audio/travel_emergency_4_5.mp3"
+        },
+        {
+          "speaker": "Officer",
+          "en": "Contact your hotel. They can arrange an advance. Also call your embassy for emergency cash assistance. Keep this report number for insurance claims.",
+          "ko": "호텔에 연락하세요. 현금 선지급을 주선해줄 수 있습니다. 또한 대사관에 긴급 현금 지원을 요청하세요. 이 보고서 번호를 보험 청구용으로 보관하세요.",
+          "audio": "audio/travel_emergency_4_6.mp3"
+        }
+      ],
+      "icon": "🚨"
+    },
+    {
+      "key": "travel_lostfound",
+      "title": "분실물 (Lost & Found)",
+      "subtitle": "물건 분실, 신고 접수, 습득물 찾기",
+      "icon": "🔎",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "I think I left my bag on the train. Who should I talk to?",
+          "ko": "기차에 가방을 두고 내린 것 같아요. 누구에게 말해야 하나요?",
+          "audio": "audio/travel_lostfound_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The lost and found office is on the ground floor, next to the ticket hall.",
+          "ko": "분실물 센터는 1층 매표소 옆에 있습니다.",
+          "audio": "audio/travel_lostfound_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do you know if anything has been turned in from the ten o'clock train?",
+          "ko": "10시 기차에서 들어온 물건이 있는지 아시나요?",
+          "audio": "audio/travel_lostfound_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "They log everything there. Bring your ticket so they can check the car.",
+          "ko": "거기서 전부 기록합니다. 표를 가져가시면 몇 호차인지 확인해 줄 거예요.",
+          "audio": "audio/travel_lostfound_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I'd like to report a lost camera. I had it this morning.",
+          "ko": "카메라 분실 신고를 하려고요. 오늘 아침까지는 갖고 있었어요.",
+          "audio": "audio/travel_lostfound_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "I can take a report. Can you describe it and where you last had it?",
+          "ko": "신고 접수해 드릴게요. 생김새와 마지막으로 갖고 계셨던 장소를 말씀해 주시겠어요?",
+          "audio": "audio/travel_lostfound_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "It's a black mirrorless camera with a brown strap. I had it at the museum.",
+          "ko": "갈색 스트랩이 달린 검정 미러리스 카메라예요. 박물관에서 갖고 있었습니다.",
+          "audio": "audio/travel_lostfound_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "I'll write that down. If someone turns it in, we'll call this number.",
+          "ko": "적어 두겠습니다. 누군가 가져다주면 이 번호로 연락드릴게요.",
+          "audio": "audio/travel_lostfound_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I was here for lunch and left my jacket. Has anyone found it?",
+          "ko": "점심 먹으러 왔다가 재킷을 두고 갔어요. 혹시 찾으신 분 있나요?",
+          "audio": "audio/travel_lostfound_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Let me check the back. What color is it?",
+          "ko": "안쪽을 확인해 볼게요. 무슨 색인가요?",
+          "audio": "audio/travel_lostfound_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Navy blue, with a hood. My phone might still be in the pocket.",
+          "ko": "남색이고 모자가 달려 있어요. 주머니에 휴대폰이 들어 있을 수도 있습니다.",
+          "audio": "audio/travel_lostfound_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "I found a navy jacket, and there's a phone inside. Is this yours?",
+          "ko": "남색 재킷을 찾았는데 안에 휴대폰이 있네요. 이게 맞으신가요?",
+          "audio": "audio/travel_lostfound_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I checked out yesterday and left my charger in the room.",
+          "ko": "어제 체크아웃했는데 객실에 충전기를 두고 왔어요.",
+          "audio": "audio/travel_lostfound_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Housekeeping does keep found items. Let me look up your room number.",
+          "ko": "하우스키핑에서 습득물을 보관하고 있습니다. 객실 번호를 조회해 볼게요.",
+          "audio": "audio/travel_lostfound_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "It was room four-o-eight. I've already flown home, unfortunately.",
+          "ko": "408호였어요. 아쉽게도 저는 이미 귀국했습니다.",
+          "audio": "audio/travel_lostfound_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "We can mail it to you. You'd just need to cover the shipping cost.",
+          "ko": "우편으로 보내드릴 수 있습니다. 배송비만 부담하시면 됩니다.",
+          "audio": "audio/travel_lostfound_16.mp3"
+        }
+      ]
+    },
+    {
+      "key": "travel_sightseeing",
+      "title": "유적 안내 (Guided Tour)",
+      "subtitle": "역사 설명, 소요 시간, 입장료",
+      "dialogues": [
+        {
+          "speaker": "Visitor",
+          "en": "Could you tell me about the history of this building?",
+          "ko": "이 건물의 역사에 대해 알려주시겠어요?",
+          "audio": "audio/travel_sightseeing_1_1.mp3"
+        },
+        {
+          "speaker": "Guide",
+          "en": "This cathedral was built in the thirteenth century and took over one hundred years to complete. It's a UNESCO World Heritage Site.",
+          "ko": "이 성당은 13세기에 지어져 완공까지 100년 이상 걸렸습니다. UNESCO 세계문화유산입니다.",
+          "audio": "audio/travel_sightseeing_1_2.mp3"
+        },
+        {
+          "speaker": "Visitor",
+          "en": "That's amazing. How long does a typical tour take?",
+          "ko": "대단하네요. 일반적인 투어는 얼마나 걸리나요?",
+          "audio": "audio/travel_sightseeing_1_3.mp3"
+        },
+        {
+          "speaker": "Guide",
+          "en": "A guided tour takes about an hour and a half. You can also explore on your own at your own pace.",
+          "ko": "가이드 투어는 약 1시간 반 정도 걸립니다. 자유롭게 둘러보실 수도 있습니다.",
+          "audio": "audio/travel_sightseeing_1_4.mp3"
+        },
+        {
+          "speaker": "Visitor",
+          "en": "Is there an admission fee? Do I need to book tickets in advance?",
+          "ko": "입장료가 있나요? 티켓을 미리 예약해야 하나요?",
+          "audio": "audio/travel_sightseeing_1_5.mp3"
+        },
+        {
+          "speaker": "Guide",
+          "en": "The main hall is free, but the tower climb and museum require tickets. I recommend booking online to avoid the queue.",
+          "ko": "본당은 무료지만 타워 등반과 박물관은 티켓이 필요합니다. 줄을 서지 않으려면 온라인 예약을 추천합니다.",
+          "audio": "audio/travel_sightseeing_1_6.mp3"
+        }
+      ],
+      "icon": "🏛️"
+    },
+    {
+      "key": "travel_sightseeing_directions",
+      "title": "시내 가는 길 (Getting Downtown)",
+      "subtitle": "버스 노선, 배차 간격, 빠른 방법",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Excuse me, I'm trying to get to the city center. Can you help?",
+          "ko": "실례합니다, 시내 중심가로 가려고 하는데 도와주시겠어요?",
+          "audio": "audio/travel_sightseeing_2_1.mp3"
+        },
+        {
+          "speaker": "Passerby",
+          "en": "Sure! You can take the bus number forty-two from the stop across the street. It goes directly to the main square.",
+          "ko": "물론이죠! 길 건너 정류장에서 42번 버스를 타세요. 광장으로 바로 갑니다.",
+          "audio": "audio/travel_sightseeing_2_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How often do the buses come? I don't want to wait too long.",
+          "ko": "버스가 얼마나 자주 오나요? 너무 오래 기다리고 싶지 않습니다.",
+          "audio": "audio/travel_sightseeing_2_3.mp3"
+        },
+        {
+          "speaker": "Passerby",
+          "en": "Every ten to fifteen minutes. The ride takes about twenty minutes. You can buy a ticket from the driver or use a transit card.",
+          "ko": "10~15분마다 옵니다. 약 20분 정도 걸립니다. 기사에게서 티켓을 사거나 교통카드를 사용할 수 있습니다.",
+          "audio": "audio/travel_sightseeing_2_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there a faster way? I'm in a hurry.",
+          "ko": "더 빠른 방법이 있나요? 급합니다.",
+          "audio": "audio/travel_sightseeing_2_5.mp3"
+        },
+        {
+          "speaker": "Passerby",
+          "en": "Take a taxi. It'll be about ten minutes. Or the metro if you prefer. The station entrance is just around that corner.",
+          "ko": "택시를 타세요. 약 10분 걸립니다. 지하철이 더 좋으시면 지하철역 입구가 저 모퉁이에 있습니다.",
+          "audio": "audio/travel_sightseeing_2_6.mp3"
+        }
+      ],
+      "icon": "🚌"
+    },
+    {
+      "key": "travel_sightseeing_tickets",
+      "title": "전망대 티켓 (Buying Tickets)",
+      "subtitle": "입장료, 콤보 티켓, 촬영 규정",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Hi, two tickets for the observation deck, please.",
+          "ko": "안녕하세요, 전망대 티켓 2장 부탁합니다.",
+          "audio": "audio/travel_sightseeing_3_1.mp3"
+        },
+        {
+          "speaker": "Cashier",
+          "en": "That's twenty-five dollars per adult. Would you like the regular admission or the combo with the skywalk?",
+          "ko": "성인 1인당 25달러입니다. 일반 입장이랑 스카이워크 포함 패키지 중 어떤 걸로 하시겠어요?",
+          "audio": "audio/travel_sightseeing_3_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What's included in the combo?",
+          "ko": "패키지에는 뭐가 포함되어 있나요?",
+          "audio": "audio/travel_sightseeing_3_3.mp3"
+        },
+        {
+          "speaker": "Cashier",
+          "en": "The combo includes the observation deck, a virtual reality experience, and a souvenir photo. It's forty dollars per person.",
+          "ko": "패키지는 전망대, 가상현실 체험, 기념 사진이 포함됩니다. 1인당 40달러입니다.",
+          "audio": "audio/travel_sightseeing_3_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "We'll take the combo, please. Can we take photos up there?",
+          "ko": "패키지로 부탁합니다. 위에서 사진 찍을 수 있나요?",
+          "audio": "audio/travel_sightseeing_3_5.mp3"
+        },
+        {
+          "speaker": "Cashier",
+          "en": "Absolutely! Tripods aren't allowed, but handheld photos and selfies are fine. Enjoy the view!",
+          "ko": "물론이죠! 삼각대는 안 되지만 휴대폰 사진과 셀카는 괜찮습니다. 전망을 즐기세요!",
+          "audio": "audio/travel_sightseeing_3_6.mp3"
+        }
+      ],
+      "icon": "🎟️"
+    },
+    {
+      "key": "travel_sightseeing_photo",
+      "title": "사진 부탁하기 (Asking for a Photo)",
+      "subtitle": "촬영 부탁, 배경 요청, 맛집 묻기",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Would you mind taking a photo of us? We're visiting from Korea.",
+          "ko": "사진 좀 찍어주시겠어요? 한국에서 왔습니다.",
+          "audio": "audio/travel_sightseeing_4_1.mp3"
+        },
+        {
+          "speaker": "Stranger",
+          "en": "Of course! Where would you like to take it? In front of the fountain?",
+          "ko": "물론이죠! 어디서 찍을까요? 분수대 앞인가요?",
+          "audio": "audio/travel_sightseeing_4_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Yes, with the fountain and the castle in the background, please. Could you also take a video?",
+          "ko": "네, 분수대와 성이 배경에 보이게 부탁합니다. 동영상도 찍어주시겠어요?",
+          "audio": "audio/travel_sightseeing_4_3.mp3"
+        },
+        {
+          "speaker": "Stranger",
+          "en": "Sure! I'll take a photo first, then a short video. Say cheese! Here you go. Did you like them?",
+          "ko": "물론이죠! 사진부터 찍고 짧은 영상도 찍겠습니다. cheese! 여기요. 마음에 드셨나요?",
+          "audio": "audio/travel_sightseeing_4_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "They're perfect! Thank you so much. Where's a good place to eat around here?",
+          "ko": "아주 완벽합니다! 정말 감사합니다. 여기 근처에 맛집이 어디인가요?",
+          "audio": "audio/travel_sightseeing_4_5.mp3"
+        },
+        {
+          "speaker": "Stranger",
+          "en": "There's a great seafood restaurant two streets that way. Look for the blue awning. Locals love it.",
+          "ko": "저쪽으로 두 블록에 훌륭한 해산물 레스토랑이 있습니다. 파란차양을 찾으세요. 현지인들이 좋아합니다.",
+          "audio": "audio/travel_sightseeing_4_6.mp3"
+        }
+      ],
+      "icon": "📸"
+    },
+    {
+      "key": "travel_museum",
+      "title": "박물관 & 공연 (Museums & Shows)",
+      "subtitle": "오디오가이드, 관람 규칙, 공연 예매, 좌석",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "One adult ticket, please. Is the audio guide included?",
+          "ko": "성인 한 장 주세요. 오디오가이드가 포함인가요?",
+          "audio": "audio/travel_museum_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The ticket is eighteen dollars; the audio guide is five more.",
+          "ko": "입장권은 18달러이고, 오디오가이드는 5달러 추가입니다.",
+          "audio": "audio/travel_museum_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I'll take it. Is it available in Korean?",
+          "ko": "그걸로 할게요. 한국어도 있나요?",
+          "audio": "audio/travel_museum_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, Korean, Japanese and Chinese. Leave an ID as a deposit.",
+          "ko": "네, 한국어와 일본어, 중국어가 있습니다. 신분증을 보증으로 맡겨주세요.",
+          "audio": "audio/travel_museum_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can I take my backpack into the galleries?",
+          "ko": "배낭을 메고 전시실에 들어가도 되나요?",
+          "audio": "audio/travel_museum_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Bags that size go in the cloakroom. It's free, just past the entrance.",
+          "ko": "그 정도 크기는 보관소에 맡기셔야 합니다. 입구 지나서 있고 무료예요.",
+          "audio": "audio/travel_museum_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Am I allowed to take photos inside?",
+          "ko": "안에서 사진을 찍어도 되나요?",
+          "audio": "audio/travel_museum_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, without flash. The special exhibition on floor three is no photos.",
+          "ko": "네, 플래시만 끄시면 됩니다. 3층 특별전은 촬영 금지입니다.",
+          "audio": "audio/travel_museum_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do you have tickets for tonight's performance?",
+          "ko": "오늘 밤 공연 표가 있나요?",
+          "audio": "audio/travel_museum_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Only the balcony is left. Orchestra and mezzanine are sold out.",
+          "ko": "발코니석만 남았습니다. 1층과 2층은 매진이에요.",
+          "audio": "audio/travel_museum_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How's the view from the balcony?",
+          "ko": "발코니석에서는 잘 보이나요?",
+          "audio": "audio/travel_museum_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "A little far, but the sound is excellent. Sixty dollars a seat.",
+          "ko": "조금 멀지만 음향은 훌륭합니다. 한 자리에 60달러입니다.",
+          "audio": "audio/travel_museum_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What time should we be in our seats?",
+          "ko": "몇 시까지 자리에 앉아 있어야 하나요?",
+          "audio": "audio/travel_museum_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Doors open at seven, and latecomers wait until the first break.",
+          "ko": "7시에 입장 시작이고, 늦으시면 첫 휴식 시간까지 기다리셔야 합니다.",
+          "audio": "audio/travel_museum_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How long is the show, and is there an intermission?",
+          "ko": "공연은 얼마나 하나요? 중간 휴식이 있나요?",
+          "audio": "audio/travel_museum_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Two hours, with one twenty-minute intermission after the first act.",
+          "ko": "두 시간이고, 1막이 끝나면 20분 휴식이 있습니다.",
+          "audio": "audio/travel_museum_16.mp3"
+        }
+      ],
+      "icon": "🎭"
+    },
+    {
+      "key": "travel_worship",
+      "title": "종교시설 방문 (Visiting a Temple)",
+      "subtitle": "복장 규정, 신발, 촬영, 예배 중 예의",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Is the temple open to visitors today?",
+          "ko": "오늘 사원에 방문객이 들어갈 수 있나요?",
+          "audio": "audio/travel_worship_1.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Yes, until five. It closes to visitors during midday prayers.",
+          "ko": "네, 5시까지요. 정오 기도 시간에는 방문객 입장이 안 됩니다.",
+          "audio": "audio/travel_worship_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there an entrance fee?",
+          "ko": "입장료가 있나요?",
+          "audio": "audio/travel_worship_3.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "No, but there's a donation box by the door if you'd like.",
+          "ko": "없습니다. 다만 원하시면 문 옆에 시주함이 있어요.",
+          "audio": "audio/travel_worship_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there a dress code I should know about?",
+          "ko": "복장 규정이 있나요?",
+          "audio": "audio/travel_worship_5.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Shoulders and knees covered. Shawls are lent at the entrance.",
+          "ko": "어깨와 무릎을 가려야 합니다. 입구에서 숄을 빌려줍니다.",
+          "audio": "audio/travel_worship_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I'm wearing shorts. Will the shawl be enough?",
+          "ko": "반바지를 입었는데 숄만으로 될까요?",
+          "audio": "audio/travel_worship_7.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "It will. Wrap it at the waist and you'll be fine.",
+          "ko": "됩니다. 허리에 두르시면 괜찮아요.",
+          "audio": "audio/travel_worship_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Should I take my shoes off before going in?",
+          "ko": "들어가기 전에 신발을 벗어야 하나요?",
+          "audio": "audio/travel_worship_9.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Yes, at the steps. There are shelves on the left for them.",
+          "ko": "네, 계단에서요. 왼쪽에 신발장이 있습니다.",
+          "audio": "audio/travel_worship_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Are socks all right, or should I go barefoot?",
+          "ko": "양말은 괜찮나요, 아니면 맨발이어야 하나요?",
+          "audio": "audio/travel_worship_11.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "Socks are fine. The stone gets very hot in the afternoon anyway.",
+          "ko": "양말은 괜찮아요. 어차피 오후에는 돌바닥이 무척 뜨겁습니다.",
+          "audio": "audio/travel_worship_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Am I allowed to take photos inside?",
+          "ko": "안에서 사진을 찍어도 되나요?",
+          "audio": "audio/travel_worship_13.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "In the courtyard, yes. Not in the prayer hall, and never of people praying.",
+          "ko": "마당에서는 됩니다. 기도실 안은 안 되고, 기도하는 분들은 절대 찍지 마세요.",
+          "audio": "audio/travel_worship_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "A service is starting. Should I leave?",
+          "ko": "예배가 시작되네요. 나가야 할까요?",
+          "audio": "audio/travel_worship_15.mp3"
+        },
+        {
+          "speaker": "Local",
+          "en": "You can stay if you sit quietly at the back. Just don't walk in front.",
+          "ko": "뒤쪽에 조용히 앉아 계시면 됩니다. 앞으로 지나가지만 마세요.",
+          "audio": "audio/travel_worship_16.mp3"
+        }
+      ],
+      "icon": "🛕"
+    },
+    {
+      "key": "travel_access",
+      "title": "접근성 & 유아차 (Accessibility)",
+      "subtitle": "휠체어, 유아차, 엘리베이터, 좌석 요청",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Is the entrance wheelchair accessible?",
+          "ko": "입구가 휠체어로 들어갈 수 있나요?",
+          "audio": "audio/travel_access_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The main door has steps, but there's a ramp around the side.",
+          "ko": "정문에는 계단이 있지만 옆쪽에 경사로가 있습니다.",
+          "audio": "audio/travel_access_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there a lift to the upper floors?",
+          "ko": "위층으로 가는 엘리베이터가 있나요?",
+          "audio": "audio/travel_access_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, past the gift shop. Ask staff if it needs a key.",
+          "ko": "네, 기념품점 지나서요. 열쇠가 필요하면 직원에게 말씀하세요.",
+          "audio": "audio/travel_access_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can I take a stroller on the subway here?",
+          "ko": "여기 지하철에 유아차를 가지고 탈 수 있나요?",
+          "audio": "audio/travel_access_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, but only some stations have lifts. Check the map for the symbol.",
+          "ko": "네, 다만 엘리베이터가 있는 역만 가능합니다. 노선도에서 표시를 확인하세요.",
+          "audio": "audio/travel_access_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Which car should I get on with it?",
+          "ko": "유아차를 가지고 몇 번째 칸을 타야 하나요?",
+          "audio": "audio/travel_access_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The first or last one. They have the open space and wider doors.",
+          "ko": "맨 앞이나 맨 뒤요. 공간이 넓고 문도 넓습니다.",
+          "audio": "audio/travel_access_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "My mother uses a walker. Is the tour route manageable?",
+          "ko": "어머니가 보행기를 쓰시는데 투어 코스를 다닐 수 있을까요?",
+          "audio": "audio/travel_access_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Most of it is flat, but the last section has a steep cobbled hill.",
+          "ko": "대부분 평지인데 마지막 구간에 가파른 돌길 언덕이 있습니다.",
+          "audio": "audio/travel_access_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there a shorter route that skips the hill?",
+          "ko": "그 언덕을 피하는 짧은 코스가 있나요?",
+          "audio": "audio/travel_access_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "There is, and a shuttle meets that group at the top.",
+          "ko": "있습니다. 그 코스는 셔틀이 언덕 위에서 합류합니다.",
+          "audio": "audio/travel_access_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "We booked online. Can we request an accessible room?",
+          "ko": "온라인으로 예약했는데 장애인 객실로 요청할 수 있나요?",
+          "audio": "audio/travel_access_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "I'll note it now. It has a roll-in shower and grab rails.",
+          "ko": "지금 기록해 두겠습니다. 턱 없는 샤워실과 손잡이가 있는 객실입니다.",
+          "audio": "audio/travel_access_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Could we also have a seat near the aisle at dinner?",
+          "ko": "저녁 식사 때 통로 쪽 자리도 부탁드릴 수 있을까요?",
+          "audio": "audio/travel_access_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Of course. I'll mark the reservation so the restaurant knows.",
+          "ko": "물론입니다. 레스토랑에서 알 수 있게 예약에 표시해 두겠습니다.",
+          "audio": "audio/travel_access_16.mp3"
+        }
+      ],
+      "icon": "♿"
+    },
+    {
+      "key": "travel_themepark",
+      "title": "테마파크 (Theme Park)",
+      "subtitle": "입장권, 대기 시간, 탑승 제한, 보관함",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Two adults and one child, please. She's seven.",
+          "ko": "성인 두 명과 어린이 한 명 주세요. 아이는 일곱 살이에요.",
+          "audio": "audio/travel_themepark_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "That's ninety dollars. Would you like the express pass as well?",
+          "ko": "90달러입니다. 익스프레스 패스도 추가하시겠어요?",
+          "audio": "audio/travel_themepark_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What does the express pass do?",
+          "ko": "익스프레스 패스는 뭘 해주나요?",
+          "audio": "audio/travel_themepark_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "It lets you skip the main queue on ten rides. Thirty dollars each.",
+          "ko": "인기 놀이기구 10개에서 줄을 건너뛸 수 있습니다. 1인당 30달러예요.",
+          "audio": "audio/travel_themepark_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How long is the wait for the roller coaster?",
+          "ko": "롤러코스터는 얼마나 기다려야 하나요?",
+          "audio": "audio/travel_themepark_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Ninety minutes right now. The app shows live times for every ride.",
+          "ko": "지금은 90분입니다. 앱에서 모든 기구의 실시간 대기 시간을 볼 수 있어요.",
+          "audio": "audio/travel_themepark_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is there a shorter wait earlier or later in the day?",
+          "ko": "이른 시간이나 늦은 시간이 더 짧은가요?",
+          "audio": "audio/travel_themepark_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Right after opening, or during the parade at three. Most people watch it.",
+          "ko": "개장 직후나 3시 퍼레이드 시간이요. 그때는 다들 퍼레이드를 봅니다.",
+          "audio": "audio/travel_themepark_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is my daughter tall enough for this ride?",
+          "ko": "제 딸이 이 놀이기구를 탈 수 있는 키인가요?",
+          "audio": "audio/travel_themepark_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "She needs to be one hundred twenty centimetres. Let's measure her here.",
+          "ko": "120센티미터 이상이어야 합니다. 여기서 재보겠습니다.",
+          "audio": "audio/travel_themepark_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "She's just under. Is there something similar she can ride?",
+          "ko": "조금 모자라네요. 비슷한 걸로 탈 수 있는 게 있나요?",
+          "audio": "audio/travel_themepark_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The family coaster next door has no height limit for her age.",
+          "ko": "옆에 있는 패밀리 코스터는 그 나이대면 키 제한이 없습니다.",
+          "audio": "audio/travel_themepark_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Where can I leave our bags while we're on the rides?",
+          "ko": "놀이기구 타는 동안 가방은 어디에 둘 수 있나요?",
+          "audio": "audio/travel_themepark_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Lockers are by each major ride. Two dollars for two hours.",
+          "ko": "주요 기구마다 보관함이 있습니다. 2시간에 2달러예요.",
+          "audio": "audio/travel_themepark_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Can we leave the park and come back in the evening?",
+          "ko": "나갔다가 저녁에 다시 들어올 수 있나요?",
+          "audio": "audio/travel_themepark_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, get your hand stamped at the exit and keep your ticket.",
+          "ko": "네, 출구에서 손등에 도장을 받으시고 입장권을 갖고 계세요.",
+          "audio": "audio/travel_themepark_16.mp3"
+        }
+      ],
+      "icon": "🎢"
+    },
+    {
+      "key": "travel_outdoor",
+      "title": "야외 액티비티 (Outdoor Activities)",
+      "subtitle": "해변 대여, 하이킹 코스, 스키 장비, 안전",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "How much is it to rent two sun loungers and a parasol?",
+          "ko": "선베드 두 개와 파라솔을 빌리면 얼마인가요?",
+          "audio": "audio/travel_outdoor_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Twenty dollars for the day, and that includes the umbrella.",
+          "ko": "하루에 20달러이고 파라솔 포함입니다.",
+          "audio": "audio/travel_outdoor_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Is it safe to swim here today?",
+          "ko": "오늘 여기서 수영해도 안전한가요?",
+          "audio": "audio/travel_outdoor_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The yellow flag is up, so swim between the flags and stay close in.",
+          "ko": "노란 깃발이 올라가 있으니 깃발 사이에서, 너무 멀리 나가지 마세요.",
+          "audio": "audio/travel_outdoor_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Which trail would you recommend for a half-day hike?",
+          "ko": "반나절 하이킹으로는 어느 코스를 추천하시나요?",
+          "audio": "audio/travel_outdoor_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "The lake loop. It's eight kilometres and takes about three hours.",
+          "ko": "호수 순환로요. 8킬로미터에 세 시간쯤 걸립니다.",
+          "audio": "audio/travel_outdoor_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need proper boots, or will trainers do?",
+          "ko": "등산화가 꼭 필요한가요, 운동화로도 되나요?",
+          "audio": "audio/travel_outdoor_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Trainers are fine in dry weather, but it gets slippery after rain.",
+          "ko": "날이 맑으면 운동화도 괜찮지만 비 온 뒤에는 미끄럽습니다.",
+          "audio": "audio/travel_outdoor_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I'd like to rent skis and boots for two days.",
+          "ko": "스키와 부츠를 이틀 빌리고 싶습니다.",
+          "audio": "audio/travel_outdoor_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "What's your height and shoe size? A helmet is included.",
+          "ko": "키와 신발 사이즈가 어떻게 되시나요? 헬멧은 포함입니다.",
+          "audio": "audio/travel_outdoor_10.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "I'm a beginner. Should I get a lesson as well?",
+          "ko": "초보인데 강습도 받는 게 좋을까요?",
+          "audio": "audio/travel_outdoor_11.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "A two-hour group lesson is forty dollars and starts at ten.",
+          "ko": "2시간 그룹 강습이 40달러이고 10시에 시작합니다.",
+          "audio": "audio/travel_outdoor_12.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Where do I buy a lift pass, and how long is it valid?",
+          "ko": "리프트권은 어디서 사고 얼마나 유효한가요?",
+          "audio": "audio/travel_outdoor_13.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "At the window by the gondola. A day pass runs until four thirty.",
+          "ko": "곤돌라 옆 창구에서요. 1일권은 4시 30분까지입니다.",
+          "audio": "audio/travel_outdoor_14.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "What happens if the weather closes the slopes?",
+          "ko": "날씨 때문에 슬로프가 닫히면 어떻게 되나요?",
+          "audio": "audio/travel_outdoor_15.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "We refund the unused days if the mountain shuts. Keep the receipt.",
+          "ko": "산이 폐쇄되면 사용하지 않은 날은 환불해 드립니다. 영수증을 보관하세요.",
+          "audio": "audio/travel_outdoor_16.mp3"
+        }
+      ],
+      "icon": "🏄"
+    },
+    {
+      "key": "travel_recommendations",
+      "title": "주변 추천받기 (Getting Recommendations)",
+      "subtitle": "볼거리·맛집 추천, 소요 시간, 예약 권유",
+      "dialogues": [
+        {
+          "speaker": "Tourist",
+          "en": "Excuse me, what do you recommend I do near here?",
+          "ko": "저기, 이 근처에서 뭘 하는 걸 추천하시나요?",
+          "audio": "audio/travel_recommendations_1.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "If you like old streets, you'll love Maple Street. It's only a ten-minute walk.",
+          "ko": "오래된 거리를 좋아하신다면 메이플 거리를 좋아하실 거예요. 걸어서 10분이면 돼요.",
+          "audio": "audio/travel_recommendations_2.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "How much time do I need there?",
+          "ko": "거기서는 시간이 얼마나 필요한가요?",
+          "audio": "audio/travel_recommendations_3.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "I think three hours is enough. After that, you can take a boat ride from the harbor.",
+          "ko": "세 시간이면 충분할 것 같아요. 그 후에 항구에서 유람선도 탈 수 있어요.",
+          "audio": "audio/travel_recommendations_4.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Sounds great! Where's a good place to eat dinner around here?",
+          "ko": "좋은데요! 이 근처에 저녁 먹기 좋은 곳이 어디 있나요?",
+          "audio": "audio/travel_recommendations_5.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "There's a popular seafood restaurant next to the harbor. The locals eat there too.",
+          "ko": "항구 옆에 인기 있는 해산물 식당이 있어요. 현지인들도 거기에 먹어요.",
+          "audio": "audio/travel_recommendations_6.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Do I need a reservation?",
+          "ko": "예약이 필요한가요?",
+          "audio": "audio/travel_recommendations_7.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Not during the day, but it gets really busy in the evening, so I'd book a table.",
+          "ko": "낮에는 괜찮은데, 저녁엔 아주 붐벼서 예약을 하시는 게 좋아요.",
+          "audio": "audio/travel_recommendations_8.mp3"
+        },
+        {
+          "speaker": "Tourist",
+          "en": "Thanks for the help. One more thing — is it easy to get back here by taxi at night?",
+          "ko": "도와주셔서 감사합니다. 하나만 더 — 밤에 택시로 여기 돌아오기 쉬울까요?",
+          "audio": "audio/travel_recommendations_9.mp3"
+        },
+        {
+          "speaker": "Staff",
+          "en": "Yes, no problem. I can call a taxi for you when you're ready.",
+          "ko": "네, 문제없어요. 준비되시면 제가 택시를 불러드릴게요.",
+          "audio": "audio/travel_recommendations_10.mp3"
+        }
+      ],
+      "icon": "💬"
     }
-   ],
-   "icon": "🛎️"
-  },
-  {
-   "key": "travel_booking_availability",
-   "title": "빈방 문의 (Checking Availability)",
-   "subtitle": "당일 예약, 조식 포함, 주차",
-   "dialogues": [
-    {
-     "speaker": "Guest",
-     "en": "Do you have any rooms available for this weekend?",
-     "ko": "이번 주말에 빈 방이 있나요?",
-     "audio": "audio/travel_booking_2_1.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Let me check. We have a few rooms left. Would you like a single or double bed?",
-     "ko": "확인해보겠습니다. 방이 몇 개 남아 있습니다. 싱글 베드와 더블 베드 중 어떤 걸 원하시나요?",
-     "audio": "audio/travel_booking_2_2.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "A double bed, please. Is breakfast included?",
-     "ko": "더블 베드로 부탁합니다. 조식이 포함되어 있나요?",
-     "audio": "audio/travel_booking_2_3.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Yes, complimentary breakfast is included for all guests. The buffet opens at seven AM.",
-     "ko": "네, 모든 투숙객에게 무료 조식이 제공됩니다. 뷔페는 오전 7시에 시작됩니다.",
-     "audio": "audio/travel_booking_2_4.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "Perfect. I also need parking. Do you have a parking lot?",
-     "ko": "좋네요. 주차도 필요한데 주차장이 있나요?",
-     "audio": "audio/travel_booking_2_5.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "We have underground parking for twenty dollars per day. I'll reserve a spot for you.",
-     "ko": "지하 주차장이 있으며 1일당 20달러입니다. 자리 하나 예약해두겠습니다.",
-     "audio": "audio/travel_booking_2_6.mp3"
-    }
-   ],
-   "icon": "🔍"
-  },
-  {
-   "key": "travel_booking_change",
-   "title": "예약 변경 (Changing a Booking)",
-   "subtitle": "날짜 변경, 예약 번호, 요금 확인",
-   "dialogues": [
-    {
-     "speaker": "Guest",
-     "en": "Hi, I made a reservation last week, but I need to change the dates.",
-     "ko": "안녕하세요, 지난주에 예약했는데 날짜를 변경해야 합니다.",
-     "audio": "audio/travel_booking_3_1.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Of course. May I have your name and reservation number?",
-     "ko": "물론이죠. 이름과 예약 번호를 알려주시겠어요?",
-     "audio": "audio/travel_booking_3_2.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "The name is Park. Reservation number is BK twenty-four fifty-eight. Can I move it to the following week?",
-     "ko": "이름은 박입니다. 예약 번호는 BK-2458입니다. 다음 주로 변경 가능한가요?",
-     "audio": "audio/travel_booking_3_3.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Let me check availability. Yes, we have the same room type available next week. I've updated your reservation.",
-     "ko": "가능 여부를 확인하겠습니다. 네, 다음 주에 같은 객실 유형이 가능합니다. 예약을 변경했습니다.",
-     "audio": "audio/travel_booking_3_4.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "Thank you. Will the rate stay the same?",
-     "ko": "감사합니다. 요금은 그대로인가요?",
-     "audio": "audio/travel_booking_3_5.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Yes, the rate remains at one hundred eighty dollars per night. You'll receive a confirmation email shortly.",
-     "ko": "네, 1박당 180달러로 유지됩니다. 곧 확인 이메일을 받으실 겁니다.",
-     "audio": "audio/travel_booking_3_6.mp3"
-    }
-   ],
-   "icon": "📅"
-  },
-  {
-   "key": "travel_booking_cancel",
-   "title": "예약 취소 (Cancelling a Booking)",
-   "subtitle": "취소 수수료, 환불, 재예약",
-   "dialogues": [
-    {
-     "speaker": "Guest",
-     "en": "I need to cancel my reservation. Something came up.",
-     "ko": "예약을 취소해야 합니다. 갑작스러운 일이 생겼어요.",
-     "audio": "audio/travel_booking_4_1.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "I'm sorry to hear that. May I ask your name and check-in date?",
-     "ko": "안타깝네요. 이름과 체크인 날짜를 여쭤봐도 될까요?",
-     "audio": "audio/travel_booking_4_2.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "My name is Lee. The check-in is scheduled for December twentieth.",
-     "ko": "이름은 이입니다. 체크인은 12월 20일로 예정되어 있습니다.",
-     "audio": "audio/travel_booking_4_3.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "I found your reservation. Since it's more than forty-eight hours before check-in, there's no cancellation fee.",
-     "ko": "예약을 찾았습니다. 체크인 48시간 이상 전이므로 취소 수수료는 없습니다.",
-     "audio": "audio/travel_booking_4_4.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "Good. Can I rebook for a different period later?",
-     "ko": "다행이네요. 나중에 다른 기간으로 다시 예약할 수 있나요?",
-     "audio": "audio/travel_booking_4_5.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Of course! Feel free to book again anytime. We'll be happy to have you.",
-     "ko": "물론이죠! 언제든 다시 예약해주세요. 기꺼이 모시겠습니다.",
-     "audio": "audio/travel_booking_4_6.mp3"
-    }
-   ],
-   "icon": "❌"
-  },
-  {
-   "key": "travel_booking_rates",
-   "title": "요금 문의 (Rates & Promotions)",
-   "subtitle": "객실 요금, 할인, 취소 정책",
-   "dialogues": [
-    {
-     "speaker": "Guest",
-     "en": "Could you tell me about your room rates and any current promotions?",
-     "ko": "객실 요금과 현재 프로모션이 있으면 알려주시겠어요?",
-     "audio": "audio/travel_booking_5_1.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Standard rooms start at one hundred twenty dollars, deluxe at one hundred eighty, and suites at three hundred per night. We have a twenty percent discount for stays of five nights or more.",
-     "ko": "스탠다드 120달러, 디럭스 180달러, 스위트 300달러부터입니다. 5박 이상 투숙 시 20% 할인이 있습니다.",
-     "audio": "audio/travel_booking_5_2.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "That's a great deal. Does that apply to the deluxe room?",
-     "ko": "좋은 혜택이네요. 디럭스룸에도 적용되나요?",
-     "audio": "audio/travel_booking_5_3.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Yes, it does. So a five-night stay in a deluxe room would be seven hundred twenty dollars instead of nine hundred.",
-     "ko": "네, 적용됩니다. 디럭스룸 5박 기준으로 900달러 대신 720달러입니다.",
-     "audio": "audio/travel_booking_5_4.mp3"
-    },
-    {
-     "speaker": "Guest",
-     "en": "Excellent. I'd also like to know about your cancellation policy.",
-     "ko": "훌륭합니다. 취소 정책도 알고 싶습니다.",
-     "audio": "audio/travel_booking_5_5.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Free cancellation up to forty-eight hours before check-in. Within forty-eight hours, the first night is charged.",
-     "ko": "체크인 48시간 전까지 무료 취소 가능하며, 48시간 이내는 첫째 밤 요금이 부과됩니다.",
-     "audio": "audio/travel_booking_5_6.mp3"
-    }
-   ],
-   "icon": "💰"
-  },
-  {
-   "key": "travel_tips",
-   "title": "환전 (Exchanging Money)",
-   "subtitle": "환전소 위치, 환율 비교, 현금",
-   "dialogues": [
-    {
-     "speaker": "You",
-     "en": "Where can I exchange currency around here?",
-     "ko": "여기서 환전할 수 있는 곳이 어디인가요?",
-     "audio": "audio/travel_tips_1_1.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "There's a currency exchange booth two blocks east of the train station.",
-     "ko": "기차역에서 동쪽으로 두 블록에 환전소가 있습니다.",
-     "audio": "audio/travel_tips_1_2.mp3"
-    },
-    {
-     "speaker": "You",
-     "en": "Is the exchange rate better at the airport or in the city?",
-     "ko": "공항이나 시내 중 환율이 어디가 더 좋나요?",
-     "audio": "audio/travel_tips_1_3.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "The city rates are usually better. Avoid exchanging at the airport. Their fees are higher.",
-     "ko": "시내 환율이 보통 더 좋습니다. 공항에서는 환전하지 않는 게 좋아요. 수수료가 더 비쌉니다.",
-     "audio": "audio/travel_tips_1_4.mp3"
-    },
-    {
-     "speaker": "You",
-     "en": "How much cash should I carry daily?",
-     "ko": "하루에 현금을 얼마나 가지고 다니면 좋을까요?",
-     "audio": "audio/travel_tips_1_5.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "I'd suggest around thirty to fifty dollars in cash. Most places accept credit cards now.",
-     "ko": "현금으로 30~50달러 정도 가지고 다니는 게 좋습니다. 요즘 대부분의 가게에서 신용카드를 받습니다.",
-     "audio": "audio/travel_tips_1_6.mp3"
-    }
-   ],
-   "icon": "💱"
-  },
-  {
-   "key": "travel_atm",
-   "title": "ATM & 카드 (ATM & Card Trouble)",
-   "subtitle": "인출 수수료, 카드 회수, 결제 차단, 한도",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Is there an ATM nearby that takes foreign cards?",
-     "ko": "근처에 해외 카드가 되는 ATM이 있나요?",
-     "audio": "audio/travel_atm_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "There's one inside the bank across the street. It takes Visa and Mastercard.",
-     "ko": "길 건너 은행 안에 있습니다. 비자와 마스터카드가 됩니다.",
-     "audio": "audio/travel_atm_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Does it charge a fee for withdrawals?",
-     "ko": "인출할 때 수수료가 붙나요?",
-     "audio": "audio/travel_atm_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Three dollars here, and your own bank may add one on top.",
-     "ko": "여기서는 3달러이고, 본인 은행에서 별도로 더 붙일 수 있습니다.",
-     "audio": "audio/travel_atm_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "The machine kept my card. It never came back out.",
-     "ko": "기계가 카드를 먹었어요. 다시 안 나옵니다.",
-     "audio": "audio/travel_atm_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "That happens when the card sits too long. Which machine was it?",
-     "ko": "카드를 오래 두면 그렇게 됩니다. 어느 기계였나요?",
-     "audio": "audio/travel_atm_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "The one by the entrance, about five minutes ago.",
-     "ko": "입구 옆에 있는 거요, 5분쯤 전입니다.",
-     "audio": "audio/travel_atm_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "We open it at nine tomorrow. Bring your passport to collect it.",
-     "ko": "내일 9시에 기계를 엽니다. 여권을 가지고 찾으러 오세요.",
-     "audio": "audio/travel_atm_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "My card was declined, but there's money in the account.",
-     "ko": "카드가 승인 거절됐는데 계좌에는 잔액이 있어요.",
-     "audio": "audio/travel_atm_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Overseas payments are often blocked as a precaution. Have you called your bank?",
-     "ko": "해외 결제는 예방 차원에서 차단되는 경우가 많습니다. 은행에 전화해 보셨나요?",
-     "audio": "audio/travel_atm_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Not yet. Is there a number I can call from here?",
-     "ko": "아직요. 여기서 전화할 수 있는 번호가 있나요?",
-     "audio": "audio/travel_atm_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "It's on the back of the card. Tell them the dates you're travelling.",
-     "ko": "카드 뒷면에 있습니다. 여행 기간을 알려주세요.",
-     "audio": "audio/travel_atm_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "The ATM says I've reached my daily limit. Can I take out more?",
-     "ko": "ATM에서 하루 한도에 도달했다고 나와요. 더 인출할 수 있나요?",
-     "audio": "audio/travel_atm_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Not until tomorrow, unless your bank raises the limit for you.",
-     "ko": "은행에서 한도를 올려주지 않는 한 내일까지는 안 됩니다.",
-     "audio": "audio/travel_atm_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can I get cash over the counter with my passport instead?",
-     "ko": "대신 창구에서 여권으로 현금을 받을 수 있나요?",
-     "audio": "audio/travel_atm_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, with your card and passport. There's a one percent fee.",
-     "ko": "네, 카드와 여권이 있으면 됩니다. 수수료는 1퍼센트입니다.",
-     "audio": "audio/travel_atm_16.mp3"
-    }
-   ],
-   "icon": "🏧"
-  },
-  {
-   "key": "travel_laundry",
-   "title": "코인 세탁방 (Laundromat)",
-   "subtitle": "기계 사용법, 세제, 건조, 대행 서비스",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "How do I use these machines? It's my first time here.",
-     "ko": "이 기계는 어떻게 쓰나요? 여기 처음이에요.",
-     "audio": "audio/travel_laundry_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Load the drum, then pay at the panel on the wall with a card.",
-     "ko": "세탁조에 넣으시고 벽에 있는 결제기에서 카드로 계산하세요.",
-     "audio": "audio/travel_laundry_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do I need coins, or does it only take cards?",
-     "ko": "동전이 필요한가요, 아니면 카드만 되나요?",
-     "audio": "audio/travel_laundry_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Cards or the app. The coin machines were taken out last year.",
-     "ko": "카드나 앱이요. 동전 기계는 작년에 없앴습니다.",
-     "audio": "audio/travel_laundry_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is detergent included, or do I buy it separately?",
-     "ko": "세제가 포함인가요, 따로 사야 하나요?",
-     "audio": "audio/travel_laundry_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Separately. There's a vending machine by the door, two dollars a pod.",
-     "ko": "따로입니다. 문 옆 자판기에서 팔아요, 한 개에 2달러입니다.",
-     "audio": "audio/travel_laundry_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Which cycle should I use for normal clothes?",
-     "ko": "일반 옷은 어떤 코스로 돌려야 하나요?",
-     "audio": "audio/travel_laundry_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Warm, thirty minutes. Use cold if anything might run.",
-     "ko": "따뜻한 물로 30분이요. 물빠짐이 걱정되면 찬물로 하세요.",
-     "audio": "audio/travel_laundry_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "How long does the dryer take?",
-     "ko": "건조기는 얼마나 걸리나요?",
-     "audio": "audio/travel_laundry_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Forty minutes, and heavy things like jeans may need a second round.",
-     "ko": "40분인데 청바지 같은 두꺼운 건 한 번 더 돌려야 할 수도 있어요.",
-     "audio": "audio/travel_laundry_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can I leave and come back, or should I wait here?",
-     "ko": "나갔다 와도 되나요, 아니면 여기서 기다려야 하나요?",
-     "audio": "audio/travel_laundry_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The app messages you when it finishes. Most people go for coffee.",
-     "ko": "끝나면 앱이 알려줍니다. 다들 커피 마시러 가세요.",
-     "audio": "audio/travel_laundry_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "The machine stopped halfway and my clothes are still wet.",
-     "ko": "기계가 중간에 멈췄는데 옷이 아직 젖어 있어요.",
-     "audio": "audio/travel_laundry_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Number seven does that. I'll move your load and refund the cycle.",
-     "ko": "7번이 가끔 그럽니다. 옷을 옮겨드리고 요금은 환불해 드릴게요.",
-     "audio": "audio/travel_laundry_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do you offer a drop-off service if I'm short on time?",
-     "ko": "시간이 없으면 맡기고 가는 서비스도 있나요?",
-     "audio": "audio/travel_laundry_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "We do. Two dollars a pound, washed and folded by five o'clock.",
-     "ko": "있습니다. 파운드당 2달러이고 5시까지 세탁해서 개어 드립니다.",
-     "audio": "audio/travel_laundry_16.mp3"
-    }
-   ],
-   "icon": "🧺"
-  },
-  {
-   "key": "travel_post",
-   "title": "우체국 & 배송 (Post Office)",
-   "subtitle": "해외 발송, 요금 비교, 세관 신고서, 조회",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "I'd like to send this box to South Korea.",
-     "ko": "이 상자를 한국으로 보내고 싶습니다.",
-     "audio": "audio/travel_post_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Let me weigh it. Four kilos, so it's forty-five dollars by air.",
-     "ko": "무게를 재보겠습니다. 4킬로라 항공편으로 45달러입니다.",
-     "audio": "audio/travel_post_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "How long does that take to arrive?",
-     "ko": "도착까지 얼마나 걸리나요?",
-     "audio": "audio/travel_post_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Seven to ten days. Surface mail is half the price but six weeks.",
-     "ko": "7~10일이요. 선편은 절반 가격이지만 6주 걸립니다.",
-     "audio": "audio/travel_post_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do I need to fill out a customs form?",
-     "ko": "세관 신고서를 작성해야 하나요?",
-     "audio": "audio/travel_post_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, list what's inside and the value of each item.",
-     "ko": "네, 내용물과 각 물품의 가치를 적어주세요.",
-     "audio": "audio/travel_post_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "They're souvenirs and some clothes. What value should I put?",
-     "ko": "기념품과 옷인데요. 가치는 얼마로 적어야 하나요?",
-     "audio": "audio/travel_post_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "What you paid. Understating it can hold the parcel at customs.",
-     "ko": "실제 구매가로요. 낮춰 적으면 세관에 걸릴 수 있습니다.",
-     "audio": "audio/travel_post_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can I buy a box here, or should I bring my own?",
-     "ko": "여기서 상자를 살 수 있나요, 아니면 직접 가져와야 하나요?",
-     "audio": "audio/travel_post_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "We sell three sizes. The medium fits about five kilos.",
-     "ko": "세 가지 크기를 팝니다. 중간 크기가 5킬로 정도 들어가요.",
-     "audio": "audio/travel_post_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there anything I'm not allowed to send?",
-     "ko": "보내면 안 되는 물건이 있나요?",
-     "audio": "audio/travel_post_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "No liquids, batteries or food. Sealed cosmetics are usually fine.",
-     "ko": "액체, 배터리, 식품은 안 됩니다. 밀봉된 화장품은 대개 괜찮아요.",
-     "audio": "audio/travel_post_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can I track it once it's sent?",
-     "ko": "보낸 뒤에 배송 조회가 되나요?",
-     "audio": "audio/travel_post_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, the receipt has a tracking number for both countries.",
-     "ko": "네, 영수증에 양국에서 조회 가능한 운송장 번호가 있습니다.",
-     "audio": "audio/travel_post_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What happens if it doesn't arrive?",
-     "ko": "만약 도착하지 않으면 어떻게 되나요?",
-     "audio": "audio/travel_post_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Bring the receipt back. Insurance covers up to a hundred dollars.",
-     "ko": "영수증을 가지고 오세요. 보험으로 100달러까지 보상됩니다.",
-     "audio": "audio/travel_post_16.mp3"
-    }
-   ],
-   "icon": "📮"
-  },
-  {
-   "key": "travel_haircut",
-   "title": "미용실 (Haircut)",
-   "subtitle": "예약, 원하는 길이 설명, 가격, 팁",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Do you take walk-ins, or do I need an appointment?",
-     "ko": "예약 없이 가능한가요, 아니면 예약을 해야 하나요?",
-     "audio": "audio/travel_haircut_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "We can fit you in now. It's about a twenty-minute wait.",
-     "ko": "지금 가능합니다. 20분 정도 기다리시면 돼요.",
-     "audio": "audio/travel_haircut_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "That's fine. How much is a cut without the wash?",
-     "ko": "괜찮아요. 감기 없이 커트만 하면 얼마인가요?",
-     "audio": "audio/travel_haircut_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Thirty dollars, or forty with a wash and blow dry.",
-     "ko": "30달러이고, 샴푸와 드라이까지 하면 40달러입니다.",
-     "audio": "audio/travel_haircut_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Just a trim, please. Take about two centimetres off.",
-     "ko": "다듬기만 해주세요. 2센티미터 정도 잘라주세요.",
-     "audio": "audio/travel_haircut_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Would you like the length kept all round, or shorter at the back?",
-     "ko": "전체적으로 길이를 유지할까요, 아니면 뒤쪽을 짧게 할까요?",
-     "audio": "audio/travel_haircut_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Keep the length, but thin it out a little. It's very thick.",
-     "ko": "길이는 두고 숱만 조금 쳐주세요. 머리숱이 많아서요.",
-     "audio": "audio/travel_haircut_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Understood. And how would you like the fringe?",
-     "ko": "알겠습니다. 앞머리는 어떻게 해드릴까요?",
-     "audio": "audio/travel_haircut_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Leave the fringe as it is, please.",
-     "ko": "앞머리는 그대로 두세요.",
-     "audio": "audio/travel_haircut_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Of course. Do you part it on the left or the right?",
-     "ko": "네. 가르마는 왼쪽인가요, 오른쪽인가요?",
-     "audio": "audio/travel_haircut_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "On the left. Could you show me the back when you're done?",
-     "ko": "왼쪽이요. 다 되면 뒷모습을 보여주시겠어요?",
-     "audio": "audio/travel_haircut_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "I will. Let me know if you want anything adjusted.",
-     "ko": "그럼요. 고치고 싶은 데가 있으면 말씀해 주세요.",
-     "audio": "audio/travel_haircut_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "That looks great, thank you. Could you take a touch more off the sides?",
-     "ko": "아주 좋네요, 감사합니다. 옆머리만 조금 더 쳐주실 수 있나요?",
-     "audio": "audio/travel_haircut_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Certainly. There you go. How's that?",
-     "ko": "물론입니다. 됐습니다. 어떠세요?",
-     "audio": "audio/travel_haircut_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Perfect. Do people usually tip here?",
-     "ko": "완벽해요. 여기서는 보통 팁을 주나요?",
-     "audio": "audio/travel_haircut_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Fifteen to twenty percent is normal, but it's up to you.",
-     "ko": "15~20퍼센트가 보통이지만 손님 마음이에요.",
-     "audio": "audio/travel_haircut_16.mp3"
-    }
-   ],
-   "icon": "💇"
-  },
-  {
-   "key": "travel_tips_sim",
-   "title": "유심 구입 (Getting a SIM)",
-   "subtitle": "구입처, 데이터 요금제, 여권 등록",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "I just arrived and need to get a local SIM card. Where can I find one?",
-     "ko": "방금 도착했는데 현지 유심카드가 필요합니다. 어디서 살 수 있나요?",
-     "audio": "audio/travel_tips_2_1.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "You can get one at the airport or at any convenience store. There are prepaid tourist plans.",
-     "ko": "공항이나 편의점에서 살 수 있습니다. 선불 관광객 요금제가 있습니다.",
-     "audio": "audio/travel_tips_2_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What kind of data plan would you recommend for a week?",
-     "ko": "1주일 동안 사용할 어떤 데이터 요금제를 추천하시나요?",
-     "audio": "audio/travel_tips_2_3.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "A seven-day plan with ten gigabytes usually costs around fifteen dollars. That's enough for maps, social media, and video calls.",
-     "ko": "7일짜리 10GB 요금제는 보통 15달러 정도입니다. 지도, 소셜 미디어, 영상 통화에 충분합니다.",
-     "audio": "audio/travel_tips_2_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do I need to show my passport to buy a SIM card?",
-     "ko": "유심카드를 사려면 여권을 보여줘야 하나요?",
-     "audio": "audio/travel_tips_2_5.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Yes, you'll need your passport for registration. It's required by law.",
-     "ko": "네, 등록을 위해 여권이 필요합니다. 법률상 요구됩니다.",
-     "audio": "audio/travel_tips_2_6.mp3"
-    }
-   ],
-   "icon": "📱"
-  },
-  {
-   "key": "travel_tips_tipping",
-   "title": "팁 문화 (Tipping Customs)",
-   "subtitle": "식당, 택시, 호텔 팁 기준",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "How does tipping work in this country?",
-     "ko": "이 나라에서 팁은 어떻게 하나요?",
-     "audio": "audio/travel_tips_3_1.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "In restaurants, fifteen to twenty percent is standard. For taxis, rounding up is fine.",
-     "ko": "레스토랑에서는 15~20%가 일반적입니다. 택시는 요금을 올림하는 정도면 됩니다.",
-     "audio": "audio/travel_tips_3_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do I need to tip hotel staff like bellhops?",
-     "ko": "벨보이 같은 호텔 직원에게도 팁을 주나요?",
-     "audio": "audio/travel_tips_3_3.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Yes, about one to two dollars per bag is customary. For housekeeping, a few dollars per day is appreciated.",
-     "ko": "네, 가방당 1~2달러가 관례입니다. 하우스키핑에는 하루에 몇 달러 정도가 감사합니다.",
-     "audio": "audio/travel_tips_3_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What about coffee shops or fast food? Do I tip there?",
-     "ko": "카페나 패스트푸드에서는 팁을 주나요?",
-     "audio": "audio/travel_tips_3_5.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "It's not expected at counter service. But if there's a tip jar, feel free to drop in some change.",
-     "ko": "카운터 서비스에서는 기대하지 않습니다. 하지만 팁 저금통이 있으면 동전을 넣어도 됩니다.",
-     "audio": "audio/travel_tips_3_6.mp3"
-    }
-   ],
-   "icon": "💵"
-  },
-  {
-   "key": "travel_tips_etiquette",
-   "title": "현지 예절 (Local Etiquette)",
-   "subtitle": "기본 인사말, 금기, 흥정",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "I want to avoid looking like a tourist. What should I know about local customs?",
-     "ko": "관광객처럼 보이고 싶지 않습니다. 현지 예절에 대해 뭘 알아야 할까요?",
-     "audio": "audio/travel_tips_4_1.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Learn a few basic phrases like please and thank you. Locals really appreciate the effort.",
-     "ko": "please나 thank you 같은 기본 표현 몇 가지를 배우세요. 현지인들이 정말 좋아합니다.",
-     "audio": "audio/travel_tips_4_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Are there any taboos I should be careful about?",
-     "ko": "조심해야 할 금기 사항이 있나요?",
-     "audio": "audio/travel_tips_4_3.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Avoid pointing at people with your finger and don't speak loudly in public transport. Also, always remove shoes when entering someone's home.",
-     "ko": "사람을 손가락으로 가리키지 말고 대중교통에서 큰 소리로 말하지 마세요. 그리고 집에 들어갈 때 항상 신발을 벗으세요.",
-     "audio": "audio/travel_tips_4_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Should I bargain at markets?",
-     "ko": "시장에서 흥정해도 되나요?",
-     "audio": "audio/travel_tips_4_5.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Yes, bargaining is expected at street markets. Start at about fifty percent of the asking price and negotiate from there.",
-     "ko": "네, 재래시장에서는 흥정이 일반적입니다. Asking price의 약 50%에서 시작해서 협상하세요.",
-     "audio": "audio/travel_tips_4_6.mp3"
-    }
-   ],
-   "icon": "🙏"
-  },
-  {
-   "key": "travel_emergency",
-   "title": "여권 분실 (Lost Passport)",
-   "subtitle": "경찰 신고, 대사관 연락, 필요 서류",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Excuse me, I've lost my passport. What should I do?",
-     "ko": "실례합니다, 여권을 잃어버렸습니다. 어떻게 해야 하나요?",
-     "audio": "audio/travel_emergency_1_1.mp3"
-    },
-    {
-     "speaker": "Officer",
-     "en": "First, file a police report. Then contact your embassy or consulate immediately.",
-     "ko": "먼저 경찰 보고서를 작성하세요. 그런 다음 즉시 대사관이나 영사관에 연락하세요.",
-     "audio": "audio/travel_emergency_1_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Where is the nearest police station?",
-     "ko": "가장 가까운 경찰서가 어디인가요?",
-     "audio": "audio/travel_emergency_1_3.mp3"
-    },
-    {
-     "speaker": "Officer",
-     "en": "It's about a five-minute walk from here. I can give you directions or call someone to help.",
-     "ko": "여기서 걸어서 5분 정도 거리에 있습니다. 길을 안내해드릴 수도 있고 누군가를 불러 도움을 줄 수도 있습니다.",
-     "audio": "audio/travel_emergency_1_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do I need to bring any documents to the police station?",
-     "ko": "경찰서에 어떤 서류를 가져가야 하나요?",
-     "audio": "audio/travel_emergency_1_5.mp3"
-    },
-    {
-     "speaker": "Officer",
-     "en": "Bring any ID you have left, your hotel information, and travel itinerary. They'll need those for the report.",
-     "ko": "남은 신분증, 호텔 정보, 여행 일정을 가져가세요. 보고서에 필요합니다.",
-     "audio": "audio/travel_emergency_1_6.mp3"
-    }
-   ],
-   "icon": "🛂"
-  },
-  {
-   "key": "travel_emergency_medical",
-   "title": "응급 의료 (Medical Emergency)",
-   "subtitle": "응급 신고, 증상 설명, 보험 연락",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "I need medical help. My friend is having chest pains and difficulty breathing.",
-     "ko": "의료 도움이 필요합니다. 제 친구가 가슴통증과 호흡 곤란을 겪고 있습니다.",
-     "audio": "audio/travel_emergency_2_1.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Call nine-one-one immediately. Is he conscious? Can you describe the symptoms?",
-     "ko": "즉시 911에 전화하세요. 의식이 있나요? 증상을 설명해주세요.",
-     "audio": "audio/travel_emergency_2_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Yes, he's conscious but sweating heavily and looks pale.",
-     "ko": "네, 의식은 있지만 땀을 많이 흘리고 창백해 보입니다.",
-     "audio": "audio/travel_emergency_2_3.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Keep him seated and calm. Help is on the way. Do you know his blood type or any allergies?",
-     "ko": "앉은 채로 편히 쉬게 해주세요. 도움이 오고 있습니다. 혈액형이나 알레르기가 있나요?",
-     "audio": "audio/travel_emergency_2_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "He's allergic to penicillin. We have travel insurance. Should I call them too?",
-     "ko": "페니실린 알레르기가 있습니다. 여행 보험에 가입했는데 그들에게도 전화해야 하나요?",
-     "audio": "audio/travel_emergency_2_5.mp3"
-    },
-    {
-     "speaker": "Receptionist",
-     "en": "Yes, call your insurance company as well. They can help coordinate with the hospital.",
-     "ko": "네, 보험 회사에도 전화하세요. 병원과의 협조를 도와줄 수 있습니다.",
-     "audio": "audio/travel_emergency_2_6.mp3"
-    }
-   ],
-   "icon": "🚑"
-  },
-  {
-   "key": "travel_emergency_baggage",
-   "title": "수하물 분실 (Delayed Baggage)",
-   "subtitle": "수하물 태그, 도착 시간, 긴급 용품",
-   "dialogues": [
-    {
-     "speaker": "Passenger",
-     "en": "Excuse me, my luggage didn't come out on the baggage carousel. I've been waiting for thirty minutes.",
-     "ko": "실례합니다, 제 짐이 수화물 컨베이어에서 나오지 않았습니다. 30분째 기다리고 있어요.",
-     "audio": "audio/travel_emergency_3_1.mp3"
-    },
-    {
-     "speaker": "Agent",
-     "en": "I'm sorry about that. May I see your boarding pass and baggage claim tag?",
-     "ko": "죄송합니다. 탑승권과 수화물 찾는 태그를 보여주시겠어요?",
-     "audio": "audio/travel_emergency_3_2.mp3"
-    },
-    {
-     "speaker": "Passenger",
-     "en": "Here's my boarding pass. The tag number is BA forty-four seven twenty-nine.",
-     "ko": "여기 탑승권입니다. 태그 번호는 BA-44729입니다.",
-     "audio": "audio/travel_emergency_3_3.mp3"
-    },
-    {
-     "speaker": "Agent",
-     "en": "I can see your bag was loaded on a later flight. It will arrive within the next two hours. We'll deliver it to your hotel.",
-     "ko": "짐이 나중 비행기에 실렸습니다. 2시간 이내에 도착할 겁니다. 호텔로 배송해드리겠습니다.",
-     "audio": "audio/travel_emergency_3_4.mp3"
-    },
-    {
-     "speaker": "Passenger",
-     "en": "What about my essentials? I need my medication and clothes for tonight.",
-     "ko": "기본적인 필수품은 어떡하죠? 오늘 밤 필요한 약과 옷이 있습니다.",
-     "audio": "audio/travel_emergency_3_5.mp3"
-    },
-    {
-     "speaker": "Agent",
-     "en": "We can provide an emergency kit with toiletries and a change of clothes. You can also claim up to fifty dollars for immediate necessities.",
-     "ko": "세면도구와 갈아입을 옷이 포함된 비상 키트를 제공해드릴 수 있습니다. 즉시 필요한 물품에 대해 최대 50달러를 청구하실 수도 있습니다.",
-     "audio": "audio/travel_emergency_3_6.mp3"
-    }
-   ],
-   "icon": "🧳"
-  },
-  {
-   "key": "travel_emergency_theft",
-   "title": "소매치기 (Stolen Wallet)",
-   "subtitle": "도난 신고, 카드 정지, 긴급 현금",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Someone just stole my wallet on the subway. I need help.",
-     "ko": "지하철에서 누군가 제 지갑을 훔쳤습니다. 도움이 필요합니다.",
-     "audio": "audio/travel_emergency_4_1.mp3"
-    },
-    {
-     "speaker": "Officer",
-     "en": "I'm sorry to hear that. Did you see the person? Can you describe them?",
-     "ko": "안타깝네요. 그 사람을 봤나요? 묘사할 수 있나요?",
-     "audio": "audio/travel_emergency_4_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "It was a young man in a black jacket. He got off at the last station.",
-     "ko": "검은 재킷을 입은 젊은 남성이었습니다. 마지막 역에서 내렸습니다.",
-     "audio": "audio/travel_emergency_4_3.mp3"
-    },
-    {
-     "speaker": "Officer",
-     "en": "I'll file a report right away. You should also contact your bank immediately to cancel your cards.",
-     "ko": "즉시 보고서를 작성하겠습니다. 카드를 취소하기 위해 은행에도 즉시 연락해야 합니다.",
-     "audio": "audio/travel_emergency_4_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I don't have any money or cards now. What can I do?",
-     "ko": "이제 돈도 카드도 없습니다. 어떻게 하죠?",
-     "audio": "audio/travel_emergency_4_5.mp3"
-    },
-    {
-     "speaker": "Officer",
-     "en": "Contact your hotel. They can arrange an advance. Also call your embassy for emergency cash assistance. Keep this report number for insurance claims.",
-     "ko": "호텔에 연락하세요. 현금 선지급을 주선해줄 수 있습니다. 또한 대사관에 긴급 현금 지원을 요청하세요. 이 보고서 번호를 보험 청구용으로 보관하세요.",
-     "audio": "audio/travel_emergency_4_6.mp3"
-    }
-   ],
-   "icon": "🚨"
-  },
-  {
-   "key": "travel_lostfound",
-   "title": "분실물 (Lost & Found)",
-   "subtitle": "물건 분실, 신고 접수, 습득물 찾기",
-   "icon": "🔎",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "I think I left my bag on the train. Who should I talk to?",
-     "ko": "기차에 가방을 두고 내린 것 같아요. 누구에게 말해야 하나요?",
-     "audio": "audio/travel_lostfound_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The lost and found office is on the ground floor, next to the ticket hall.",
-     "ko": "분실물 센터는 1층 매표소 옆에 있습니다.",
-     "audio": "audio/travel_lostfound_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do you know if anything has been turned in from the ten o'clock train?",
-     "ko": "10시 기차에서 들어온 물건이 있는지 아시나요?",
-     "audio": "audio/travel_lostfound_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "They log everything there. Bring your ticket so they can check the car.",
-     "ko": "거기서 전부 기록합니다. 표를 가져가시면 몇 호차인지 확인해 줄 거예요.",
-     "audio": "audio/travel_lostfound_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I'd like to report a lost camera. I had it this morning.",
-     "ko": "카메라 분실 신고를 하려고요. 오늘 아침까지는 갖고 있었어요.",
-     "audio": "audio/travel_lostfound_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "I can take a report. Can you describe it and where you last had it?",
-     "ko": "신고 접수해 드릴게요. 생김새와 마지막으로 갖고 계셨던 장소를 말씀해 주시겠어요?",
-     "audio": "audio/travel_lostfound_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "It's a black mirrorless camera with a brown strap. I had it at the museum.",
-     "ko": "갈색 스트랩이 달린 검정 미러리스 카메라예요. 박물관에서 갖고 있었습니다.",
-     "audio": "audio/travel_lostfound_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "I'll write that down. If someone turns it in, we'll call this number.",
-     "ko": "적어 두겠습니다. 누군가 가져다주면 이 번호로 연락드릴게요.",
-     "audio": "audio/travel_lostfound_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I was here for lunch and left my jacket. Has anyone found it?",
-     "ko": "점심 먹으러 왔다가 재킷을 두고 갔어요. 혹시 찾으신 분 있나요?",
-     "audio": "audio/travel_lostfound_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Let me check the back. What color is it?",
-     "ko": "안쪽을 확인해 볼게요. 무슨 색인가요?",
-     "audio": "audio/travel_lostfound_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Navy blue, with a hood. My phone might still be in the pocket.",
-     "ko": "남색이고 모자가 달려 있어요. 주머니에 휴대폰이 들어 있을 수도 있습니다.",
-     "audio": "audio/travel_lostfound_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "I found a navy jacket, and there's a phone inside. Is this yours?",
-     "ko": "남색 재킷을 찾았는데 안에 휴대폰이 있네요. 이게 맞으신가요?",
-     "audio": "audio/travel_lostfound_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I checked out yesterday and left my charger in the room.",
-     "ko": "어제 체크아웃했는데 객실에 충전기를 두고 왔어요.",
-     "audio": "audio/travel_lostfound_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Housekeeping does keep found items. Let me look up your room number.",
-     "ko": "하우스키핑에서 습득물을 보관하고 있습니다. 객실 번호를 조회해 볼게요.",
-     "audio": "audio/travel_lostfound_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "It was room four-o-eight. I've already flown home, unfortunately.",
-     "ko": "408호였어요. 아쉽게도 저는 이미 귀국했습니다.",
-     "audio": "audio/travel_lostfound_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "We can mail it to you. You'd just need to cover the shipping cost.",
-     "ko": "우편으로 보내드릴 수 있습니다. 배송비만 부담하시면 됩니다.",
-     "audio": "audio/travel_lostfound_16.mp3"
-    }
-   ]
-  },
-  {
-   "key": "travel_sightseeing",
-   "title": "유적 안내 (Guided Tour)",
-   "subtitle": "역사 설명, 소요 시간, 입장료",
-   "dialogues": [
-    {
-     "speaker": "Visitor",
-     "en": "Could you tell me about the history of this building?",
-     "ko": "이 건물의 역사에 대해 알려주시겠어요?",
-     "audio": "audio/travel_sightseeing_1_1.mp3"
-    },
-    {
-     "speaker": "Guide",
-     "en": "This cathedral was built in the thirteenth century and took over one hundred years to complete. It's a UNESCO World Heritage Site.",
-     "ko": "이 성당은 13세기에 지어져 완공까지 100년 이상 걸렸습니다. UNESCO 세계문화유산입니다.",
-     "audio": "audio/travel_sightseeing_1_2.mp3"
-    },
-    {
-     "speaker": "Visitor",
-     "en": "That's amazing. How long does a typical tour take?",
-     "ko": "대단하네요. 일반적인 투어는 얼마나 걸리나요?",
-     "audio": "audio/travel_sightseeing_1_3.mp3"
-    },
-    {
-     "speaker": "Guide",
-     "en": "A guided tour takes about an hour and a half. You can also explore on your own at your own pace.",
-     "ko": "가이드 투어는 약 1시간 반 정도 걸립니다. 자유롭게 둘러보실 수도 있습니다.",
-     "audio": "audio/travel_sightseeing_1_4.mp3"
-    },
-    {
-     "speaker": "Visitor",
-     "en": "Is there an admission fee? Do I need to book tickets in advance?",
-     "ko": "입장료가 있나요? 티켓을 미리 예약해야 하나요?",
-     "audio": "audio/travel_sightseeing_1_5.mp3"
-    },
-    {
-     "speaker": "Guide",
-     "en": "The main hall is free, but the tower climb and museum require tickets. I recommend booking online to avoid the queue.",
-     "ko": "본당은 무료지만 타워 등반과 박물관은 티켓이 필요합니다. 줄을 서지 않으려면 온라인 예약을 추천합니다.",
-     "audio": "audio/travel_sightseeing_1_6.mp3"
-    }
-   ],
-   "icon": "🏛️"
-  },
-  {
-   "key": "travel_sightseeing_directions",
-   "title": "시내 가는 길 (Getting Downtown)",
-   "subtitle": "버스 노선, 배차 간격, 빠른 방법",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Excuse me, I'm trying to get to the city center. Can you help?",
-     "ko": "실례합니다, 시내 중심가로 가려고 하는데 도와주시겠어요?",
-     "audio": "audio/travel_sightseeing_2_1.mp3"
-    },
-    {
-     "speaker": "Passerby",
-     "en": "Sure! You can take the bus number forty-two from the stop across the street. It goes directly to the main square.",
-     "ko": "물론이죠! 길 건너 정류장에서 42번 버스를 타세요. 광장으로 바로 갑니다.",
-     "audio": "audio/travel_sightseeing_2_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "How often do the buses come? I don't want to wait too long.",
-     "ko": "버스가 얼마나 자주 오나요? 너무 오래 기다리고 싶지 않습니다.",
-     "audio": "audio/travel_sightseeing_2_3.mp3"
-    },
-    {
-     "speaker": "Passerby",
-     "en": "Every ten to fifteen minutes. The ride takes about twenty minutes. You can buy a ticket from the driver or use a transit card.",
-     "ko": "10~15분마다 옵니다. 약 20분 정도 걸립니다. 기사에게서 티켓을 사거나 교통카드를 사용할 수 있습니다.",
-     "audio": "audio/travel_sightseeing_2_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there a faster way? I'm in a hurry.",
-     "ko": "더 빠른 방법이 있나요? 급합니다.",
-     "audio": "audio/travel_sightseeing_2_5.mp3"
-    },
-    {
-     "speaker": "Passerby",
-     "en": "Take a taxi. It'll be about ten minutes. Or the metro if you prefer. The station entrance is just around that corner.",
-     "ko": "택시를 타세요. 약 10분 걸립니다. 지하철이 더 좋으시면 지하철역 입구가 저 모퉁이에 있습니다.",
-     "audio": "audio/travel_sightseeing_2_6.mp3"
-    }
-   ],
-   "icon": "🚌"
-  },
-  {
-   "key": "travel_sightseeing_tickets",
-   "title": "전망대 티켓 (Buying Tickets)",
-   "subtitle": "입장료, 콤보 티켓, 촬영 규정",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Hi, two tickets for the observation deck, please.",
-     "ko": "안녕하세요, 전망대 티켓 2장 부탁합니다.",
-     "audio": "audio/travel_sightseeing_3_1.mp3"
-    },
-    {
-     "speaker": "Cashier",
-     "en": "That's twenty-five dollars per adult. Would you like the regular admission or the combo with the skywalk?",
-     "ko": "성인 1인당 25달러입니다. 일반 입장이랑 스카이워크 포함 패키지 중 어떤 걸로 하시겠어요?",
-     "audio": "audio/travel_sightseeing_3_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What's included in the combo?",
-     "ko": "패키지에는 뭐가 포함되어 있나요?",
-     "audio": "audio/travel_sightseeing_3_3.mp3"
-    },
-    {
-     "speaker": "Cashier",
-     "en": "The combo includes the observation deck, a virtual reality experience, and a souvenir photo. It's forty dollars per person.",
-     "ko": "패키지는 전망대, 가상현실 체험, 기념 사진이 포함됩니다. 1인당 40달러입니다.",
-     "audio": "audio/travel_sightseeing_3_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "We'll take the combo, please. Can we take photos up there?",
-     "ko": "패키지로 부탁합니다. 위에서 사진 찍을 수 있나요?",
-     "audio": "audio/travel_sightseeing_3_5.mp3"
-    },
-    {
-     "speaker": "Cashier",
-     "en": "Absolutely! Tripods aren't allowed, but handheld photos and selfies are fine. Enjoy the view!",
-     "ko": "물론이죠! 삼각대는 안 되지만 휴대폰 사진과 셀카는 괜찮습니다. 전망을 즐기세요!",
-     "audio": "audio/travel_sightseeing_3_6.mp3"
-    }
-   ],
-   "icon": "🎟️"
-  },
-  {
-   "key": "travel_sightseeing_photo",
-   "title": "사진 부탁하기 (Asking for a Photo)",
-   "subtitle": "촬영 부탁, 배경 요청, 맛집 묻기",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Would you mind taking a photo of us? We're visiting from Korea.",
-     "ko": "사진 좀 찍어주시겠어요? 한국에서 왔습니다.",
-     "audio": "audio/travel_sightseeing_4_1.mp3"
-    },
-    {
-     "speaker": "Stranger",
-     "en": "Of course! Where would you like to take it? In front of the fountain?",
-     "ko": "물론이죠! 어디서 찍을까요? 분수대 앞인가요?",
-     "audio": "audio/travel_sightseeing_4_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Yes, with the fountain and the castle in the background, please. Could you also take a video?",
-     "ko": "네, 분수대와 성이 배경에 보이게 부탁합니다. 동영상도 찍어주시겠어요?",
-     "audio": "audio/travel_sightseeing_4_3.mp3"
-    },
-    {
-     "speaker": "Stranger",
-     "en": "Sure! I'll take a photo first, then a short video. Say cheese! Here you go. Did you like them?",
-     "ko": "물론이죠! 사진부터 찍고 짧은 영상도 찍겠습니다. cheese! 여기요. 마음에 드셨나요?",
-     "audio": "audio/travel_sightseeing_4_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "They're perfect! Thank you so much. Where's a good place to eat around here?",
-     "ko": "아주 완벽합니다! 정말 감사합니다. 여기 근처에 맛집이 어디인가요?",
-     "audio": "audio/travel_sightseeing_4_5.mp3"
-    },
-    {
-     "speaker": "Stranger",
-     "en": "There's a great seafood restaurant two streets that way. Look for the blue awning. Locals love it.",
-     "ko": "저쪽으로 두 블록에 훌륭한 해산물 레스토랑이 있습니다. 파란차양을 찾으세요. 현지인들이 좋아합니다.",
-     "audio": "audio/travel_sightseeing_4_6.mp3"
-    }
-   ],
-   "icon": "📸"
-  },
-  {
-   "key": "travel_museum",
-   "title": "박물관 & 공연 (Museums & Shows)",
-   "subtitle": "오디오가이드, 관람 규칙, 공연 예매, 좌석",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "One adult ticket, please. Is the audio guide included?",
-     "ko": "성인 한 장 주세요. 오디오가이드가 포함인가요?",
-     "audio": "audio/travel_museum_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The ticket is eighteen dollars; the audio guide is five more.",
-     "ko": "입장권은 18달러이고, 오디오가이드는 5달러 추가입니다.",
-     "audio": "audio/travel_museum_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I'll take it. Is it available in Korean?",
-     "ko": "그걸로 할게요. 한국어도 있나요?",
-     "audio": "audio/travel_museum_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, Korean, Japanese and Chinese. Leave an ID as a deposit.",
-     "ko": "네, 한국어와 일본어, 중국어가 있습니다. 신분증을 보증으로 맡겨주세요.",
-     "audio": "audio/travel_museum_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can I take my backpack into the galleries?",
-     "ko": "배낭을 메고 전시실에 들어가도 되나요?",
-     "audio": "audio/travel_museum_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Bags that size go in the cloakroom. It's free, just past the entrance.",
-     "ko": "그 정도 크기는 보관소에 맡기셔야 합니다. 입구 지나서 있고 무료예요.",
-     "audio": "audio/travel_museum_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Am I allowed to take photos inside?",
-     "ko": "안에서 사진을 찍어도 되나요?",
-     "audio": "audio/travel_museum_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, without flash. The special exhibition on floor three is no photos.",
-     "ko": "네, 플래시만 끄시면 됩니다. 3층 특별전은 촬영 금지입니다.",
-     "audio": "audio/travel_museum_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do you have tickets for tonight's performance?",
-     "ko": "오늘 밤 공연 표가 있나요?",
-     "audio": "audio/travel_museum_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Only the balcony is left. Orchestra and mezzanine are sold out.",
-     "ko": "발코니석만 남았습니다. 1층과 2층은 매진이에요.",
-     "audio": "audio/travel_museum_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "How's the view from the balcony?",
-     "ko": "발코니석에서는 잘 보이나요?",
-     "audio": "audio/travel_museum_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "A little far, but the sound is excellent. Sixty dollars a seat.",
-     "ko": "조금 멀지만 음향은 훌륭합니다. 한 자리에 60달러입니다.",
-     "audio": "audio/travel_museum_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What time should we be in our seats?",
-     "ko": "몇 시까지 자리에 앉아 있어야 하나요?",
-     "audio": "audio/travel_museum_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Doors open at seven, and latecomers wait until the first break.",
-     "ko": "7시에 입장 시작이고, 늦으시면 첫 휴식 시간까지 기다리셔야 합니다.",
-     "audio": "audio/travel_museum_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "How long is the show, and is there an intermission?",
-     "ko": "공연은 얼마나 하나요? 중간 휴식이 있나요?",
-     "audio": "audio/travel_museum_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Two hours, with one twenty-minute intermission after the first act.",
-     "ko": "두 시간이고, 1막이 끝나면 20분 휴식이 있습니다.",
-     "audio": "audio/travel_museum_16.mp3"
-    }
-   ],
-   "icon": "🎭"
-  },
-  {
-   "key": "travel_worship",
-   "title": "종교시설 방문 (Visiting a Temple)",
-   "subtitle": "복장 규정, 신발, 촬영, 예배 중 예의",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Is the temple open to visitors today?",
-     "ko": "오늘 사원에 방문객이 들어갈 수 있나요?",
-     "audio": "audio/travel_worship_1.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Yes, until five. It closes to visitors during midday prayers.",
-     "ko": "네, 5시까지요. 정오 기도 시간에는 방문객 입장이 안 됩니다.",
-     "audio": "audio/travel_worship_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there an entrance fee?",
-     "ko": "입장료가 있나요?",
-     "audio": "audio/travel_worship_3.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "No, but there's a donation box by the door if you'd like.",
-     "ko": "없습니다. 다만 원하시면 문 옆에 시주함이 있어요.",
-     "audio": "audio/travel_worship_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there a dress code I should know about?",
-     "ko": "복장 규정이 있나요?",
-     "audio": "audio/travel_worship_5.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Shoulders and knees covered. Shawls are lent at the entrance.",
-     "ko": "어깨와 무릎을 가려야 합니다. 입구에서 숄을 빌려줍니다.",
-     "audio": "audio/travel_worship_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I'm wearing shorts. Will the shawl be enough?",
-     "ko": "반바지를 입었는데 숄만으로 될까요?",
-     "audio": "audio/travel_worship_7.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "It will. Wrap it at the waist and you'll be fine.",
-     "ko": "됩니다. 허리에 두르시면 괜찮아요.",
-     "audio": "audio/travel_worship_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Should I take my shoes off before going in?",
-     "ko": "들어가기 전에 신발을 벗어야 하나요?",
-     "audio": "audio/travel_worship_9.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Yes, at the steps. There are shelves on the left for them.",
-     "ko": "네, 계단에서요. 왼쪽에 신발장이 있습니다.",
-     "audio": "audio/travel_worship_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Are socks all right, or should I go barefoot?",
-     "ko": "양말은 괜찮나요, 아니면 맨발이어야 하나요?",
-     "audio": "audio/travel_worship_11.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "Socks are fine. The stone gets very hot in the afternoon anyway.",
-     "ko": "양말은 괜찮아요. 어차피 오후에는 돌바닥이 무척 뜨겁습니다.",
-     "audio": "audio/travel_worship_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Am I allowed to take photos inside?",
-     "ko": "안에서 사진을 찍어도 되나요?",
-     "audio": "audio/travel_worship_13.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "In the courtyard, yes. Not in the prayer hall, and never of people praying.",
-     "ko": "마당에서는 됩니다. 기도실 안은 안 되고, 기도하는 분들은 절대 찍지 마세요.",
-     "audio": "audio/travel_worship_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "A service is starting. Should I leave?",
-     "ko": "예배가 시작되네요. 나가야 할까요?",
-     "audio": "audio/travel_worship_15.mp3"
-    },
-    {
-     "speaker": "Local",
-     "en": "You can stay if you sit quietly at the back. Just don't walk in front.",
-     "ko": "뒤쪽에 조용히 앉아 계시면 됩니다. 앞으로 지나가지만 마세요.",
-     "audio": "audio/travel_worship_16.mp3"
-    }
-   ],
-   "icon": "🛕"
-  },
-  {
-   "key": "travel_access",
-   "title": "접근성 & 유아차 (Accessibility)",
-   "subtitle": "휠체어, 유아차, 엘리베이터, 좌석 요청",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Is the entrance wheelchair accessible?",
-     "ko": "입구가 휠체어로 들어갈 수 있나요?",
-     "audio": "audio/travel_access_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The main door has steps, but there's a ramp around the side.",
-     "ko": "정문에는 계단이 있지만 옆쪽에 경사로가 있습니다.",
-     "audio": "audio/travel_access_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there a lift to the upper floors?",
-     "ko": "위층으로 가는 엘리베이터가 있나요?",
-     "audio": "audio/travel_access_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, past the gift shop. Ask staff if it needs a key.",
-     "ko": "네, 기념품점 지나서요. 열쇠가 필요하면 직원에게 말씀하세요.",
-     "audio": "audio/travel_access_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can I take a stroller on the subway here?",
-     "ko": "여기 지하철에 유아차를 가지고 탈 수 있나요?",
-     "audio": "audio/travel_access_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, but only some stations have lifts. Check the map for the symbol.",
-     "ko": "네, 다만 엘리베이터가 있는 역만 가능합니다. 노선도에서 표시를 확인하세요.",
-     "audio": "audio/travel_access_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Which car should I get on with it?",
-     "ko": "유아차를 가지고 몇 번째 칸을 타야 하나요?",
-     "audio": "audio/travel_access_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The first or last one. They have the open space and wider doors.",
-     "ko": "맨 앞이나 맨 뒤요. 공간이 넓고 문도 넓습니다.",
-     "audio": "audio/travel_access_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "My mother uses a walker. Is the tour route manageable?",
-     "ko": "어머니가 보행기를 쓰시는데 투어 코스를 다닐 수 있을까요?",
-     "audio": "audio/travel_access_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Most of it is flat, but the last section has a steep cobbled hill.",
-     "ko": "대부분 평지인데 마지막 구간에 가파른 돌길 언덕이 있습니다.",
-     "audio": "audio/travel_access_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there a shorter route that skips the hill?",
-     "ko": "그 언덕을 피하는 짧은 코스가 있나요?",
-     "audio": "audio/travel_access_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "There is, and a shuttle meets that group at the top.",
-     "ko": "있습니다. 그 코스는 셔틀이 언덕 위에서 합류합니다.",
-     "audio": "audio/travel_access_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "We booked online. Can we request an accessible room?",
-     "ko": "온라인으로 예약했는데 장애인 객실로 요청할 수 있나요?",
-     "audio": "audio/travel_access_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "I'll note it now. It has a roll-in shower and grab rails.",
-     "ko": "지금 기록해 두겠습니다. 턱 없는 샤워실과 손잡이가 있는 객실입니다.",
-     "audio": "audio/travel_access_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Could we also have a seat near the aisle at dinner?",
-     "ko": "저녁 식사 때 통로 쪽 자리도 부탁드릴 수 있을까요?",
-     "audio": "audio/travel_access_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Of course. I'll mark the reservation so the restaurant knows.",
-     "ko": "물론입니다. 레스토랑에서 알 수 있게 예약에 표시해 두겠습니다.",
-     "audio": "audio/travel_access_16.mp3"
-    }
-   ],
-   "icon": "♿"
-  },
-  {
-   "key": "travel_themepark",
-   "title": "테마파크 (Theme Park)",
-   "subtitle": "입장권, 대기 시간, 탑승 제한, 보관함",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "Two adults and one child, please. She's seven.",
-     "ko": "성인 두 명과 어린이 한 명 주세요. 아이는 일곱 살이에요.",
-     "audio": "audio/travel_themepark_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "That's ninety dollars. Would you like the express pass as well?",
-     "ko": "90달러입니다. 익스프레스 패스도 추가하시겠어요?",
-     "audio": "audio/travel_themepark_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What does the express pass do?",
-     "ko": "익스프레스 패스는 뭘 해주나요?",
-     "audio": "audio/travel_themepark_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "It lets you skip the main queue on ten rides. Thirty dollars each.",
-     "ko": "인기 놀이기구 10개에서 줄을 건너뛸 수 있습니다. 1인당 30달러예요.",
-     "audio": "audio/travel_themepark_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "How long is the wait for the roller coaster?",
-     "ko": "롤러코스터는 얼마나 기다려야 하나요?",
-     "audio": "audio/travel_themepark_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Ninety minutes right now. The app shows live times for every ride.",
-     "ko": "지금은 90분입니다. 앱에서 모든 기구의 실시간 대기 시간을 볼 수 있어요.",
-     "audio": "audio/travel_themepark_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is there a shorter wait earlier or later in the day?",
-     "ko": "이른 시간이나 늦은 시간이 더 짧은가요?",
-     "audio": "audio/travel_themepark_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Right after opening, or during the parade at three. Most people watch it.",
-     "ko": "개장 직후나 3시 퍼레이드 시간이요. 그때는 다들 퍼레이드를 봅니다.",
-     "audio": "audio/travel_themepark_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is my daughter tall enough for this ride?",
-     "ko": "제 딸이 이 놀이기구를 탈 수 있는 키인가요?",
-     "audio": "audio/travel_themepark_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "She needs to be one hundred twenty centimetres. Let's measure her here.",
-     "ko": "120센티미터 이상이어야 합니다. 여기서 재보겠습니다.",
-     "audio": "audio/travel_themepark_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "She's just under. Is there something similar she can ride?",
-     "ko": "조금 모자라네요. 비슷한 걸로 탈 수 있는 게 있나요?",
-     "audio": "audio/travel_themepark_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The family coaster next door has no height limit for her age.",
-     "ko": "옆에 있는 패밀리 코스터는 그 나이대면 키 제한이 없습니다.",
-     "audio": "audio/travel_themepark_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Where can I leave our bags while we're on the rides?",
-     "ko": "놀이기구 타는 동안 가방은 어디에 둘 수 있나요?",
-     "audio": "audio/travel_themepark_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Lockers are by each major ride. Two dollars for two hours.",
-     "ko": "주요 기구마다 보관함이 있습니다. 2시간에 2달러예요.",
-     "audio": "audio/travel_themepark_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Can we leave the park and come back in the evening?",
-     "ko": "나갔다가 저녁에 다시 들어올 수 있나요?",
-     "audio": "audio/travel_themepark_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Yes, get your hand stamped at the exit and keep your ticket.",
-     "ko": "네, 출구에서 손등에 도장을 받으시고 입장권을 갖고 계세요.",
-     "audio": "audio/travel_themepark_16.mp3"
-    }
-   ],
-   "icon": "🎢"
-  },
-  {
-   "key": "travel_outdoor",
-   "title": "야외 액티비티 (Outdoor Activities)",
-   "subtitle": "해변 대여, 하이킹 코스, 스키 장비, 안전",
-   "dialogues": [
-    {
-     "speaker": "Tourist",
-     "en": "How much is it to rent two sun loungers and a parasol?",
-     "ko": "선베드 두 개와 파라솔을 빌리면 얼마인가요?",
-     "audio": "audio/travel_outdoor_1.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Twenty dollars for the day, and that includes the umbrella.",
-     "ko": "하루에 20달러이고 파라솔 포함입니다.",
-     "audio": "audio/travel_outdoor_2.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Is it safe to swim here today?",
-     "ko": "오늘 여기서 수영해도 안전한가요?",
-     "audio": "audio/travel_outdoor_3.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The yellow flag is up, so swim between the flags and stay close in.",
-     "ko": "노란 깃발이 올라가 있으니 깃발 사이에서, 너무 멀리 나가지 마세요.",
-     "audio": "audio/travel_outdoor_4.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Which trail would you recommend for a half-day hike?",
-     "ko": "반나절 하이킹으로는 어느 코스를 추천하시나요?",
-     "audio": "audio/travel_outdoor_5.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "The lake loop. It's eight kilometres and takes about three hours.",
-     "ko": "호수 순환로요. 8킬로미터에 세 시간쯤 걸립니다.",
-     "audio": "audio/travel_outdoor_6.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Do I need proper boots, or will trainers do?",
-     "ko": "등산화가 꼭 필요한가요, 운동화로도 되나요?",
-     "audio": "audio/travel_outdoor_7.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "Trainers are fine in dry weather, but it gets slippery after rain.",
-     "ko": "날이 맑으면 운동화도 괜찮지만 비 온 뒤에는 미끄럽습니다.",
-     "audio": "audio/travel_outdoor_8.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I'd like to rent skis and boots for two days.",
-     "ko": "스키와 부츠를 이틀 빌리고 싶습니다.",
-     "audio": "audio/travel_outdoor_9.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "What's your height and shoe size? A helmet is included.",
-     "ko": "키와 신발 사이즈가 어떻게 되시나요? 헬멧은 포함입니다.",
-     "audio": "audio/travel_outdoor_10.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "I'm a beginner. Should I get a lesson as well?",
-     "ko": "초보인데 강습도 받는 게 좋을까요?",
-     "audio": "audio/travel_outdoor_11.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "A two-hour group lesson is forty dollars and starts at ten.",
-     "ko": "2시간 그룹 강습이 40달러이고 10시에 시작합니다.",
-     "audio": "audio/travel_outdoor_12.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "Where do I buy a lift pass, and how long is it valid?",
-     "ko": "리프트권은 어디서 사고 얼마나 유효한가요?",
-     "audio": "audio/travel_outdoor_13.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "At the window by the gondola. A day pass runs until four thirty.",
-     "ko": "곤돌라 옆 창구에서요. 1일권은 4시 30분까지입니다.",
-     "audio": "audio/travel_outdoor_14.mp3"
-    },
-    {
-     "speaker": "Tourist",
-     "en": "What happens if the weather closes the slopes?",
-     "ko": "날씨 때문에 슬로프가 닫히면 어떻게 되나요?",
-     "audio": "audio/travel_outdoor_15.mp3"
-    },
-    {
-     "speaker": "Staff",
-     "en": "We refund the unused days if the mountain shuts. Keep the receipt.",
-     "ko": "산이 폐쇄되면 사용하지 않은 날은 환불해 드립니다. 영수증을 보관하세요.",
-     "audio": "audio/travel_outdoor_16.mp3"
-    }
-   ],
-   "icon": "🏄"
-  }
- ]
+  ]
 }
