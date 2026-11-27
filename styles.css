@@ -139,10 +139,9 @@ h1.lesson-title { font-size:24px; font-weight:800; margin-bottom:4px; }
 .speaker { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
 .speaker.you { color:var(--primary); }
 .speaker.them { color:#64748b; }
-.en { font-size:18px; margin-bottom:3px; }
-.ko { font-size:14px; color:var(--muted); }
-body.hide-en .en { opacity:.15; }
-body.hide-ko .ko { opacity:.15; }
+.en { font-size:18px; margin-bottom:3px; transition:filter .15s, opacity .15s; }
+.ko { font-size:14px; color:var(--muted); transition:filter .15s, opacity .15s; }
+body.hide-en .en, body.hide-ko .ko { filter:blur(5px); opacity:.5; user-select:none; }
 .ko-line { display:flex; align-items:flex-end; gap:8px; }
 .ko-line .ko { flex:1; min-width:0; }
 .search-btn {
