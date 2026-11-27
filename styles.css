@@ -141,8 +141,8 @@ h1.lesson-title { font-size:24px; font-weight:800; margin-bottom:4px; }
 .speaker.them { color:#64748b; }
 .en { font-size:18px; margin-bottom:3px; }
 .ko { font-size:14px; color:var(--muted); }
-body.hide-en .en { display:none; }
-body.hide-ko .ko { display:none; }
+body.hide-en .en { opacity:.15; }
+body.hide-ko .ko { opacity:.15; }
 .ko-line { display:flex; align-items:flex-end; gap:8px; }
 .ko-line .ko { flex:1; min-width:0; }
 .search-btn {
