@@ -104,23 +104,20 @@ header p { color:var(--muted); font-size:15px; }
   font-size:13px; font-weight:600; cursor:pointer; color:var(--text);
 }
 .toggle-btn.off { background:#f1f5f9; color:#94a3b8; }
-<<<<<<< HEAD
 .toggle-btn.checked { background:var(--primary); border-color:var(--primary); color:#fff; }
-=======
-.toggle-btn .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; }
-.toggle-btn.off .dot { background:#cbd5e1; }
 .toolbar-actions { display:flex; align-items:center; gap:6px; margin-left:auto; }
 .focus-btn {
-  display:inline-flex; align-items:center; gap:6px; background:#fff;
+  display:inline-flex; align-items:center; justify-content:center; gap:5px;
+  height:38px; padding:0 12px; background:#fff;
   color:var(--primary); border:1px solid var(--primary); border-radius:10px;
-  padding:9px 12px; font-size:13px; font-weight:700; cursor:pointer;
+  font-size:13px; font-weight:600; font-family:inherit; cursor:pointer;
 }
 .focus-btn:hover { background:var(--you); }
->>>>>>> 549af1a (Add fullscreen single-sentence view with playback and Google study search)
 .play-all-btn {
-  display:inline-flex; align-items:center; gap:8px; background:var(--primary);
-  color:#fff; border:none; border-radius:10px; padding:10px 16px;
-  font-size:14px; font-weight:600; cursor:pointer;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  height:38px; padding:0 14px; background:var(--primary);
+  color:#fff; border:none; border-radius:10px;
+  font-size:13px; font-weight:600; font-family:inherit; cursor:pointer;
 }
 .play-all-btn.playing { background:#dc2626; }
 
