@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2563eb">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=7">
 <title>English Talk</title>
 </head>
 <body>
@@ -25,7 +25,10 @@
       <button class="toggle-btn" id="toggleKo" title="한국어 표시/숨기기">가</button>
       <button class="toggle-btn" id="toggleRepeat" title="반복 재생">반복</button>
     </div>
-    <button class="play-all-btn" id="playAllBtn">▶ 전체 재생</button>
+    <div class="toolbar-actions">
+      <button type="button" class="focus-btn" id="focusModeBtn">⛶ 전체화면</button>
+      <button type="button" class="play-all-btn" id="playAllBtn">▶ 전체 재생</button>
+    </div>
   </div>
 
   <div class="dialogue" id="dialogue"></div>
@@ -133,6 +136,7 @@ document.getElementById('doneBtn').addEventListener('click', function () {
 document.getElementById('toggleEn').addEventListener('click', function () { V2Player.toggleLang('en'); });
 document.getElementById('toggleKo').addEventListener('click', function () { V2Player.toggleLang('ko'); });
 document.getElementById('toggleRepeat').addEventListener('click', function () { V2Player.toggleRepeat(); });
+document.getElementById('focusModeBtn').addEventListener('click', function () { V2Player.openFocus(); });
 document.getElementById('playAllBtn').addEventListener('click', function () { V2Player.playAll(); });
 
 V2Player.applyStates();
