@@ -287,12 +287,10 @@
   function syncFocusState() {
     if (!isFocusOpen()) return;
     var playBtn = document.getElementById('focusPlay');
-    var stopBtn = document.getElementById('focusStop');
     var card = document.getElementById('focusCard');
-    if (playBtn) playBtn.classList.toggle('playing', playingNow);
-    if (stopBtn) {
-      stopBtn.disabled = !playingNow;
-      stopBtn.classList.toggle('active', playingNow);
+    if (playBtn) {
+      playBtn.classList.toggle('playing', playingNow);
+      playBtn.textContent = playingNow ? '■ 멈춤' : '▶ 재생';
     }
     if (card) card.classList.toggle('playing', playingNow);
   }
@@ -391,7 +389,6 @@
       '    <div class="focus-controls">' +
       '      <button type="button" class="focus-ctrl" id="focusPrev">◀ 이전</button>' +
       '      <button type="button" class="focus-ctrl primary" id="focusPlay" autofocus>▶ 재생</button>' +
-      '      <button type="button" class="focus-ctrl stop" id="focusStop">■ 멈춤</button>' +
       '      <button type="button" class="focus-ctrl" id="focusNext">다음 ▶</button>' +
       '    </div>' +
       '    <a class="focus-google" id="focusGoogle" href="https://www.google.com" target="_blank" rel="noopener noreferrer">' +
@@ -410,12 +407,13 @@
     dlg.querySelector('#focusPrev').addEventListener('click', function () { stepFocus(-1); });
     dlg.querySelector('#focusNext').addEventListener('click', function () { stepFocus(1); });
     dlg.querySelector('#focusPlay').addEventListener('click', function () {
+      if (playingNow) {
+        stopCurrent();
+        return;
+      }
       var list = turns();
       var el = list[focusIndex];
       if (el) startTurn(el);
-    });
-    dlg.querySelector('#focusStop').addEventListener('click', function () {
-      stopCurrent();
     });
     dlg.querySelector('#focusCard').addEventListener('click', function () {
       var list = turns();

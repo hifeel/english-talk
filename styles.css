@@ -303,7 +303,7 @@ body.hide-ko .focus-ko { filter:blur(7px); opacity:.35; }
   padding-top:14px; border-top:1px solid var(--border);
 }
 .focus-controls {
-  display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;
+  display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:8px;
 }
 .focus-ctrl {
   min-height:48px; border-radius:12px; border:1px solid var(--border);
@@ -317,10 +317,10 @@ body.hide-ko .focus-ko { filter:blur(7px); opacity:.35; }
   background:var(--primary); color:#fff; border-color:var(--primary);
 }
 .focus-ctrl.primary:hover:not(:disabled) { background:#1d4ed8; }
-.focus-ctrl.stop.active {
-  background:#dc2626; color:#fff; border-color:#dc2626;
+.focus-ctrl.primary.playing {
+  background:#dc2626; border-color:#dc2626;
 }
-.focus-ctrl.stop.active:hover:not(:disabled) { background:#b91c1c; }
+.focus-ctrl.primary.playing:hover:not(:disabled) { background:#b91c1c; }
 
 .focus-google {
   min-height:46px; border-radius:12px; border:1px solid var(--border);
