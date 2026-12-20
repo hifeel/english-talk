@@ -151,7 +151,7 @@ h1.lesson-title { font-size:24px; font-weight:800; margin-bottom:4px; }
 .speaker.them { color:#64748b; }
 .en { font-size:18px; margin-bottom:3px; transition:filter .15s, opacity .15s; }
 .ko { font-size:14px; color:var(--muted); transition:filter .15s, opacity .15s; }
-body.hide-en .en, body.hide-ko .ko { filter:blur(8px); opacity:.28; user-select:none; }
+body.hide-en .en, body.hide-ko .ko { filter:blur(6.5px); opacity:.38; user-select:none; }
 .ko-line { display:flex; align-items:flex-end; gap:8px; }
 .ko-line .ko { flex:1; min-width:0; }
 .search-btn {
@@ -295,8 +295,8 @@ dialog.focus-dialog::backdrop {
   font-size:clamp(1rem, 0.9rem + 0.8vw, 1.35rem);
   line-height:1.6; color:var(--muted);
 }
-body.hide-en .focus-en { filter:blur(12px); opacity:.22; }
-body.hide-ko .focus-ko { filter:blur(9px); opacity:.22; }
+body.hide-en .focus-en { filter:blur(8.5px); opacity:.35; }
+body.hide-ko .focus-ko { filter:blur(7px); opacity:.35; }
 
 .focus-footer {
   display:flex; flex-direction:column; gap:10px;
