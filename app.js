@@ -313,6 +313,15 @@
           }, repeatGap);
           return;
         }
+        currentTurn = null;
+        focusIndex = 0;
+        resetAllButtons();
+        if (isFocusOpen()) {
+          renderFocus();
+        } else if (list.length) {
+          try { list[0].scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+        }
+        return;
       }
 
       currentTurn = null;
@@ -336,7 +345,9 @@
     if (!list.length) { stopCurrent(); return; }     // nothing to walk
     if (playAllIndex >= list.length) {
       if (repeatCount === 0) { playAllIndex = 0; playNextInAll(); return; }
+      focusIndex = 0;
       stopCurrent();
+      if (isFocusOpen()) renderFocus();
       return;
     }
     var el = list[playAllIndex];
