@@ -12,7 +12,8 @@
  */
 (function (global) {
   var AUDIO_CACHE = 'english-talk-audio-v2';   // same store the root app fills
-  var GAP_MS = 200;                            // the breath play-all leaves
+  var REPEAT_COUNTS = [1, 2, 3, 5, 0];         // 0 = infinite
+  var REPEAT_GAPS = [200, 500, 1000, 2000, 3000, 5000];
 
   var player = null;        // one <audio>, reused for every sentence
   var objectUrl = null;     // blob URL currently held, if any
@@ -21,8 +22,13 @@
   var playAllIndex = 0;
   var advanceTimer = null;
   var playingNow = false;
+  var waitingGap = false;
+  var repeatStep = 0;
 
-  var showEn = true, showKo = true, repeatOn = false;
+  var showEn = true, showKo = true;
+  var repeatCount = 1;      // 1 = once, 2/3/5 = N times, 0 = infinite
+  var repeatGap = 200;      // ms between repeats / auto-advance
+  var autoNext = false;     // advance to next sentence after repeats finish
   // v2 has no speaker toggle - the speaker line carries the buttons, so hiding
   // it would hide them. The root app still offers it, and the key is shared, so
   // the value is carried through untouched rather than overwritten.
@@ -35,8 +41,35 @@
     '<path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>';
   var focusDialog = null;
   var focusIndex = 0;
+  var repeatDialog = null;
 
   /* ---- display state, shared with the root app ---- */
+
+  function isRepeatCustomized() {
+    return repeatCount !== 1 || autoNext || repeatGap !== 200;
+  }
+  function formatGap(ms) {
+    return (ms / 1000) + '초';
+  }
+  function repeatBadgeText() {
+    if (!isRepeatCustomized()) return '반복';
+    var parts = [];
+    if (repeatCount === 0) parts.push('∞');
+    else if (repeatCount > 1) parts.push(repeatCount + '회');
+    if (repeatGap !== 200) parts.push(formatGap(repeatGap));
+    var label = parts.join('·');
+    if (autoNext && repeatCount !== 0) label = label ? label + '→' : '자동→';
+    return label || '반복';
+  }
+  function repeatSummaryText() {
+    if (repeatCount === 0) {
+      return '한 문장 무한 반복 · ' + formatGap(repeatGap) + ' 쉼';
+    }
+    var base = repeatCount === 1 ? '한 문장 1회 재생' : '한 문장 ' + repeatCount + '회 반복';
+    if (repeatCount > 1 || autoNext) base += ' · ' + formatGap(repeatGap) + ' 쉼';
+    if (autoNext) base += ' · 다음 문장 자동 넘김';
+    return base;
+  }
 
   function loadStates() {
     try {
@@ -44,26 +77,50 @@
       showEn = s.showEnglish !== false;
       showKo = s.showKorean !== false;
       speakerPref = s.showSpeaker !== false;
-      repeatOn = s.repeatMode === true;
+      if (typeof s.repeatCount === 'number' && REPEAT_COUNTS.indexOf(s.repeatCount) !== -1) {
+        repeatCount = s.repeatCount;
+      } else {
+        repeatCount = s.repeatMode === true ? 0 : 1;
+      }
+      if (typeof s.repeatGap === 'number' && REPEAT_GAPS.indexOf(s.repeatGap) !== -1) {
+        repeatGap = s.repeatGap;
+      } else {
+        repeatGap = 200;
+      }
+      autoNext = s.autoNext === true;
     } catch (e) {}
   }
   function saveStates() {
     try {
       localStorage.setItem('englishTalk_states', JSON.stringify({
         showEnglish: showEn, showKorean: showKo,
-        showSpeaker: speakerPref, repeatMode: repeatOn
+        showSpeaker: speakerPref,
+        repeatMode: isRepeatCustomized(),
+        repeatCount: repeatCount,
+        repeatGap: repeatGap,
+        autoNext: autoNext
       }));
     } catch (e) {}
+  }
+  function paintRepeatBtn(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var active = isRepeatCustomized();
+    el.classList.toggle('off', !active);
+    el.classList.toggle('repeat-active', active);
+    el.textContent = repeatBadgeText();
+    el.title = '반복 설정 (' + repeatSummaryText() + ')';
   }
   function paint() {
     document.body.classList.toggle('hide-en', !showEn);
     document.body.classList.toggle('hide-ko', !showKo);
     setOff('toggleEn', !showEn);
     setOff('toggleKo', !showKo);
-    setOff('toggleRepeat', !repeatOn);
+    paintRepeatBtn('toggleRepeat');
     setOff('focusToggleEn', !showEn);
     setOff('focusToggleKo', !showKo);
-    setOff('focusToggleRepeat', !repeatOn);
+    paintRepeatBtn('focusToggleRepeat');
+    syncRepeatDialog();
   }
   function setOff(id, off) {
     var el = document.getElementById(id);
@@ -78,9 +135,7 @@
     saveStates();
   }
   function toggleRepeat() {
-    repeatOn = !repeatOn;
-    paint();
-    saveStates();
+    openRepeatSettings();
   }
 
   /* ---- element helpers ---- */
@@ -93,12 +148,15 @@
   function resetTurnButtons() {
     turns().forEach(function (t) {
       t.classList.remove('playing');
+      t.classList.remove('waiting');
       var b = t.querySelector('.play-btn');
       if (b) { b.classList.remove('playing'); b.textContent = '▶'; }
     });
   }
   function resetAllButtons() {
     playingNow = false;
+    waitingGap = false;
+    repeatStep = 0;
     resetTurnButtons();
     var a = playAllBtn();
     if (a) { a.classList.remove('playing'); a.textContent = '▶ 전체 재생'; }
@@ -137,6 +195,7 @@
   }
   function killAudio() {
     playingNow = false;
+    waitingGap = false;
     clearAdvance();
     try { speechSynthesis.cancel(); } catch (e) {}
     if (player) {
@@ -210,19 +269,57 @@
     });
   }
 
+  function setWaiting(el, on) {
+    waitingGap = on;
+    if (el) el.classList.toggle('waiting', on);
+    syncFocusState();
+  }
+
   function startTurn(el) {
     playAllMode = false;
+    var doneCount = 0;
+
+    function playOnce() {
+      repeatStep = doneCount + 1;
+      waitingGap = false;
+      playSrc(el, afterOne);
+    }
+
     function afterOne() {
-      if (repeatOn && currentTurn === el && !playAllMode) {
+      if (currentTurn !== el || playAllMode) return;
+      doneCount += 1;
+
+      if (repeatCount === 0 || doneCount < repeatCount) {
+        setWaiting(el, true);
         advanceTimer = setTimeout(function () {
-          if (repeatOn && currentTurn === el && !playAllMode) playSrc(el, afterOne);
-        }, GAP_MS);
+          if (currentTurn !== el || playAllMode) return;
+          playOnce();
+        }, repeatGap);
         return;
       }
+
+      if (autoNext) {
+        var list = turns();
+        var idx = list.indexOf(el);
+        if (idx !== -1 && idx + 1 < list.length) {
+          var nextEl = list[idx + 1];
+          setWaiting(el, true);
+          advanceTimer = setTimeout(function () {
+            if (currentTurn !== el || playAllMode) return;
+            if (!isFocusOpen()) {
+              try { nextEl.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+            }
+            startTurn(nextEl);
+          }, repeatGap);
+          return;
+        }
+      }
+
       currentTurn = null;
       resetAllButtons();
     }
-    playSrc(el, afterOne);
+
+    playOnce();
   }
 
   function playTurn(el) {
@@ -238,19 +335,41 @@
     var list = turns();
     if (!list.length) { stopCurrent(); return; }     // nothing to walk
     if (playAllIndex >= list.length) {
-      if (repeatOn) { playAllIndex = 0; playNextInAll(); return; }
+      if (repeatCount === 0) { playAllIndex = 0; playNextInAll(); return; }
       stopCurrent();
       return;
     }
     var el = list[playAllIndex];
-    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
-    playSrc(el, function () {
-      if (!playAllMode) return;
+    var doneCount = 0;
+    if (!isFocusOpen()) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+    }
+
+    function playOnce() {
+      repeatStep = doneCount + 1;
+      waitingGap = false;
+      playSrc(el, afterOne);
+    }
+
+    function afterOne() {
+      if (!playAllMode || currentTurn !== el) return;
+      doneCount += 1;
+      var target = repeatCount > 0 ? repeatCount : 1;
+      if (doneCount < target) {
+        setWaiting(el, true);
+        advanceTimer = setTimeout(function () {
+          if (playAllMode && currentTurn === el) playOnce();
+        }, repeatGap);
+        return;
+      }
       playAllIndex += 1;
+      setWaiting(el, true);
       advanceTimer = setTimeout(function () {
         if (playAllMode) playNextInAll();
-      }, GAP_MS);
-    });
+      }, repeatGap);
+    }
+
+    playOnce();
   }
 
   function playAll() {
@@ -290,9 +409,23 @@
     var card = document.getElementById('focusCard');
     if (playBtn) {
       playBtn.classList.toggle('playing', playingNow);
-      playBtn.textContent = playingNow ? '■ 멈춤' : '▶ 재생';
+      if (!playingNow) {
+        playBtn.textContent = '▶ 재생';
+      } else {
+        var prefix = waitingGap ? '■ 쉬는 중' : '■ 멈춤';
+        if (repeatCount > 1 && repeatStep > 0) {
+          playBtn.textContent = prefix + ' · ' + repeatStep + '/' + repeatCount;
+        } else if (repeatCount === 0 && !playAllMode && repeatStep > 0) {
+          playBtn.textContent = prefix + ' · ' + repeatStep + '회';
+        } else {
+          playBtn.textContent = prefix;
+        }
+      }
     }
-    if (card) card.classList.toggle('playing', playingNow);
+    if (card) {
+      card.classList.toggle('playing', playingNow);
+      card.classList.toggle('waiting', playingNow && waitingGap);
+    }
   }
 
   function renderFocus() {
@@ -373,7 +506,7 @@
       '    <div class="focus-toggles">' +
       '      <button type="button" class="toggle-btn" id="focusToggleEn" title="영어 표시/숨기기">A</button>' +
       '      <button type="button" class="toggle-btn" id="focusToggleKo" title="한국어 표시/숨기기">가</button>' +
-      '      <button type="button" class="toggle-btn" id="focusToggleRepeat" title="반복 재생">반복</button>' +
+      '      <button type="button" class="toggle-btn repeat-btn" id="focusToggleRepeat" title="반복 설정">반복</button>' +
       '    </div>' +
       '    <button type="button" class="focus-close" id="focusClose" aria-label="전체화면 닫기">✕</button>' +
       '  </div>' +
@@ -485,8 +618,156 @@
     if (el) startTurn(el);
   }
 
+  /* ---- repeat settings dialog ---- */
+
+  function isRepeatOpen() {
+    return !!(repeatDialog && repeatDialog.open);
+  }
+
+  function syncRepeatDialog() {
+    if (!repeatDialog) return;
+    var countBtns = repeatDialog.querySelectorAll('[data-repeat-count]');
+    for (var i = 0; i < countBtns.length; i++) {
+      var val = parseInt(countBtns[i].getAttribute('data-repeat-count'), 10);
+      var on = val === repeatCount;
+      countBtns[i].classList.toggle('selected', on);
+      countBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var gapBtns = repeatDialog.querySelectorAll('[data-repeat-gap]');
+    for (var j = 0; j < gapBtns.length; j++) {
+      var gval = parseInt(gapBtns[j].getAttribute('data-repeat-gap'), 10);
+      var gon = gval === repeatGap;
+      gapBtns[j].classList.toggle('selected', gon);
+      gapBtns[j].setAttribute('aria-pressed', gon ? 'true' : 'false');
+    }
+    var sw = repeatDialog.querySelector('#repeatAutoNext');
+    if (sw) {
+      sw.classList.toggle('on', autoNext);
+      sw.setAttribute('aria-checked', autoNext ? 'true' : 'false');
+      sw.disabled = repeatCount === 0;
+    }
+    var autoRow = repeatDialog.querySelector('.repeat-switch-row');
+    if (autoRow) autoRow.classList.toggle('disabled', repeatCount === 0);
+
+    var hint = repeatDialog.querySelector('#repeatAutoHint');
+    if (hint) {
+      hint.textContent = repeatCount === 0
+        ? '무한 반복에서는 현재 문장만 계속 반복합니다'
+        : '반복이 끝나면 다음 문장으로 자동 이동합니다';
+    }
+    var sum = repeatDialog.querySelector('#repeatSummary');
+    if (sum) sum.textContent = repeatSummaryText();
+  }
+
+  function ensureRepeatDialog() {
+    if (repeatDialog) return repeatDialog;
+    var dlg = document.createElement('dialog');
+    dlg.className = 'repeat-dialog';
+    dlg.setAttribute('closedby', 'any');
+    dlg.setAttribute('aria-labelledby', 'repeatTitle');
+
+    var countHtml = REPEAT_COUNTS.map(function (n) {
+      var text = n === 0 ? '∞ 무한' : n + '회';
+      return '<button type="button" class="repeat-chip" data-repeat-count="' + n + '">' + text + '</button>';
+    }).join('');
+    var gapHtml = REPEAT_GAPS.map(function (ms) {
+      return '<button type="button" class="repeat-chip" data-repeat-gap="' + ms + '">' + formatGap(ms) + '</button>';
+    }).join('');
+
+    dlg.innerHTML =
+      '<div class="repeat-sheet">' +
+      '  <div class="repeat-head">' +
+      '    <h1 id="repeatTitle">반복 설정</h1>' +
+      '    <button type="button" class="focus-close" id="repeatClose" aria-label="반복 설정 닫기">✕</button>' +
+      '  </div>' +
+      '  <div class="repeat-group">' +
+      '    <div class="repeat-label">반복 횟수</div>' +
+      '    <div class="repeat-chips">' + countHtml + '</div>' +
+      '  </div>' +
+      '  <div class="repeat-group">' +
+      '    <div class="repeat-label">중간 쉼 간격</div>' +
+      '    <div class="repeat-chips">' + gapHtml + '</div>' +
+      '  </div>' +
+      '  <div class="repeat-group">' +
+      '    <div class="repeat-switch-row">' +
+      '      <div>' +
+      '        <div class="repeat-label">자동 넘김</div>' +
+      '        <div class="repeat-hint" id="repeatAutoHint"></div>' +
+      '      </div>' +
+      '      <button type="button" class="repeat-switch" id="repeatAutoNext" role="switch" aria-checked="false" aria-label="자동 넘김">' +
+      '        <span class="repeat-knob"></span>' +
+      '      </button>' +
+      '    </div>' +
+      '  </div>' +
+      '  <div class="repeat-summary" id="repeatSummary"></div>' +
+      '  <div class="repeat-actions">' +
+      '    <button type="button" class="repeat-reset" id="repeatReset">초기화</button>' +
+      '    <button type="button" class="repeat-done" id="repeatDone" autofocus>확인</button>' +
+      '  </div>' +
+      '</div>';
+
+    document.body.appendChild(dlg);
+    repeatDialog = dlg;
+
+    dlg.querySelector('#repeatClose').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('#repeatDone').addEventListener('click', function () { dlg.close(); });
+    dlg.querySelector('#repeatReset').addEventListener('click', function () {
+      repeatCount = 1;
+      repeatGap = 200;
+      autoNext = false;
+      paint();
+      saveStates();
+    });
+    dlg.querySelector('#repeatAutoNext').addEventListener('click', function () {
+      if (repeatCount === 0) return;
+      autoNext = !autoNext;
+      paint();
+      saveStates();
+    });
+
+    var cBtns = dlg.querySelectorAll('[data-repeat-count]');
+    for (var i = 0; i < cBtns.length; i++) {
+      cBtns[i].addEventListener('click', function () {
+        repeatCount = parseInt(this.getAttribute('data-repeat-count'), 10);
+        paint();
+        saveStates();
+      });
+    }
+    var gBtns = dlg.querySelectorAll('[data-repeat-gap]');
+    for (var j = 0; j < gBtns.length; j++) {
+      gBtns[j].addEventListener('click', function () {
+        repeatGap = parseInt(this.getAttribute('data-repeat-gap'), 10);
+        paint();
+        saveStates();
+      });
+    }
+
+    // Light-dismiss fallback for browsers without <dialog closedby="any"> (e.g. Safari)
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      var pressedOutside = false;
+      function isOutside(e) {
+        var r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      }
+      dlg.addEventListener('pointerdown', function (e) { pressedOutside = isOutside(e); });
+      dlg.addEventListener('pointerup', function (e) { if (pressedOutside && isOutside(e)) dlg.close(); });
+    }
+
+    return dlg;
+  }
+
+  function openRepeatSettings() {
+    var dlg = ensureRepeatDialog();
+    syncRepeatDialog();
+    if (!dlg.open) {
+      if (dlg.showModal) dlg.showModal();
+      else dlg.setAttribute('open', '');
+    }
+  }
+
   function initKeyboard() {
     document.addEventListener('keydown', function (e) {
+      if (isRepeatOpen()) return;
       if (e.ctrlKey || e.metaKey || e.altKey || typing(e)) return;
       switch (e.key) {
         case 'ArrowLeft': case 'ArrowUp': move(-1); break;
@@ -505,6 +786,7 @@
     playTurn: playTurn,
     playAll: playAll,
     openFocus: openFocus,
+    openRepeatSettings: openRepeatSettings,
     toggleLang: toggleLang,
     toggleRepeat: toggleRepeat,
     stopCurrent: stopCurrent,
